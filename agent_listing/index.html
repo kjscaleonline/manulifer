@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07583d" />
+    <title>Agent Listing | KJScale Life</title>
+    <link rel="icon" type="image/svg+xml" href="../kjscalehead.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --green: #087348;
+        --deep: #07583d;
+        --mint: #e7f5ee;
+        --paper: #f6f8f5;
+        --ink: #20332d;
+        --muted: #53665d;
+        --line: #d8e5dc;
+        --card: #ffffff;
+        --shadow: 0 12px 30px rgba(20, 60, 33, 0.08);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "Libre Franklin", sans-serif;
+        background: linear-gradient(180deg, #f8faf9 0%, #eef5f1 100%);
+        color: var(--ink);
+      }
+      a { color: inherit; text-decoration: none; }
+      img { display: block; max-width: 100%; }
+
+      .page-width {
+        width: min(100% - 2rem, 1180px);
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(255,255,255,0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 76px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        min-width: 0;
+      }
+
+      .brand-mark {
+        width: 72px;
+        height: 58px;
+        object-fit: contain;
+      }
+
+      .brand-copy {
+        line-height: 1.2;
+      }
+
+      .brand-copy strong {
+        display: block;
+        color: var(--deep);
+        font-size: 1rem;
+        letter-spacing: -0.04em;
+      }
+
+      .brand-copy small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 1.4rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .nav a {
+        position: relative;
+        padding: 0.5rem 0.1rem;
+      }
+
+      .nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -0.55rem;
+        height: 2px;
+        background: var(--green);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .nav a:hover::after,
+      .nav a.active::after {
+        opacity: 1;
+      }
+
+      .nav a.active {
+        color: var(--deep);
+      }
+
+      .hero {
+        padding: 4rem 0 2rem;
+      }
+
+      .hero-shell {
+        background: linear-gradient(120deg, #ebf8f1 0%, #ffffff 54%, #edf5f0 100%);
+        border: 1px solid rgba(8, 115, 72, 0.1);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 2rem;
+        padding: clamp(1.8rem, 3vw, 3rem);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        margin: 0 0 1rem;
+        color: var(--green);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--deep);
+        font-size: clamp(2.2rem, 4vw, 4rem);
+        line-height: 1.08;
+        letter-spacing: -0.06em;
+      }
+
+      .hero-copy {
+        margin: 1rem 0 0;
+        max-width: 620px;
+        color: var(--muted);
+        font-size: 1.04rem;
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+        margin-top: 1.5rem;
+      }
+
+      .button,
+      .button-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.85rem 1.3rem;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        font-weight: 700;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .button {
+        background: var(--deep);
+        color: #fff;
+        box-shadow: 0 9px 22px rgba(7, 88, 61, 0.2);
+      }
+
+      .button-secondary {
+        background: #fff;
+        color: var(--deep);
+        border-color: rgba(7, 88, 61, 0.2);
+      }
+
+      .button:hover,
+      .button-secondary:hover {
+        transform: translateY(-2px);
+      }
+
+      .hero-visual {
+        background: linear-gradient(135deg, rgba(231, 245, 238, 0.9), rgba(255,255,255,0.6));
+        border-radius: 24px;
+        padding: 1rem;
+        border: 1px solid rgba(7, 88, 61, 0.08);
+      }
+
+      .hero-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+
+      .mini-card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 1rem;
+        box-shadow: var(--shadow);
+      }
+
+      .mini-card .num {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--deep);
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+      }
+
+      .mini-card .label {
+        color: var(--muted);
+        font-size: 0.8rem;
+        line-height: 1.5;
+      }
+
+      .section {
+        padding: 0 0 3rem;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 1.4rem;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        color: var(--deep);
+        font-size: clamp(1.8rem, 2vw, 2.4rem);
+        letter-spacing: -0.05em;
+      }
+
+      .section-head p {
+        margin: 0;
+        max-width: 620px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-bottom: 1.4rem;
+      }
+
+      .search {
+        flex: 1 1 320px;
+        min-height: 52px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0.9rem 1rem;
+        font: inherit;
+        background: rgba(255,255,255,0.8);
+        color: var(--ink);
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .filter {
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--deep);
+        border-radius: 999px;
+        padding: 0.7rem 1rem;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .filter.active {
+        background: var(--deep);
+        border-color: var(--deep);
+        color: #fff;
+      }
+
+      .agent-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.2rem;
+      }
+
+      .agent-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        background: rgba(255,255,255,0.92);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 1.2rem;
+        box-shadow: var(--shadow);
+      }
+
+      .agent-card.hidden {
+        display: none;
+      }
+
+      .agent-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        height: 28px;
+        padding: 0 0.7rem;
+        border-radius: 999px;
+        background: var(--mint);
+        color: var(--deep);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .agent-code {
+        color: var(--muted);
+        font-size: 0.74rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .profile-row {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .profile-thumb {
+        width: 64px;
+        height: 64px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid var(--line);
+      }
+
+      .agent-card h3 {
+        margin: 0;
+        color: var(--deep);
+        font-size: 1.2rem;
+        letter-spacing: -0.04em;
+      }
+
+      .agent-role {
+        margin: 0.25rem 0 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .agent-list {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .agent-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.55rem;
+      }
+
+      .agent-list li::before {
+        content: "•";
+        color: var(--green);
+        font-size: 1.25rem;
+        line-height: 1.1;
+      }
+
+      .agent-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+        margin-top: auto;
+        padding-top: 1rem;
+      }
+
+      .link-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0.7rem 0.9rem;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--deep);
+        font-weight: 700;
+      }
+
+      .primary-link {
+        background: var(--deep);
+        border-color: var(--deep);
+        color: #fff;
+      }
+
+      .empty {
+        display: none;
+        margin-top: 1rem;
+        padding: 1.2rem;
+        border: 1px dashed rgba(7,88,61,0.3);
+        border-radius: 16px;
+        background: rgba(255,255,255,0.65);
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .empty.visible {
+        display: block;
+      }
+
+      .footer {
+        padding: 2rem 0 3rem;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      @media (max-width: 900px) {
+        .agent-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav {
+          display: none;
+        }
+        .agent-grid {
+          grid-template-columns: 1fr;
+        }
+        .section-head {
+          display: block;
+        }
+        .section-head p {
+          margin-top: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="page-width topbar">
+        <a href="../" class="brand" aria-label="Go to KJScale Life home">
+          <img src="../kjscalehead.svg" alt="KJScale Life" class="brand-mark" />
+          <span class="brand-copy">
+            <strong>KJScale Life</strong>
+            <small>Manulife</small>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Main navigation">
+          <a href="../" class="active">Home</a>
+          <a href="../#advisors-view">Advisors</a>
+          <a href="../#products-view">Products</a>
+          <a href="../#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="page-width hero-shell">
+          <div class="hero-inner">
+            <div>
+              <p class="eyebrow">Agent Directory</p>
+              <h1>Find the right advisor for your next step.</h1>
+              <p class="hero-copy">
+                Browse licensed Manulife advisers and connect with the right person for your protection,
+                savings, and long-term financial goals.
+              </p>
+              <div class="hero-actions">
+                <a class="button" href="#agent-list">View listing</a>
+                <a class="button-secondary" href="../">Back to home</a>
+              </div>
+            </div>
+
+            <div class="hero-visual" aria-label="Directory stat cards">
+              <div class="hero-panel">
+                <div class="mini-card">
+                  <span class="num">12+</span>
+                  <span class="label">active advisors available for consultation</span>
+                </div>
+                <div class="mini-card">
+                  <span class="num">24/7</span>
+                  <span class="label">support and scheduling across products</span>
+                </div>
+                <div class="mini-card">
+                  <span class="num">3</span>
+                  <span class="label">core focus areas including life, health, and savings</span>
+                </div>
+                <div class="mini-card">
+                  <span class="num">100%</span>
+                  <span class="label">licensed and tagged for KJScale client support</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="agent-list">
+        <div class="page-width">
+          <div class="section-head">
+            <h2>Advisor listing</h2>
+            <p>Search and filter existing agents to quickly connect with the right financial professional for your needs.</p>
+          </div>
+
+          <div class="toolbar">
+            <input id="searchInput" class="search" type="search" placeholder="Search by advisor name, location, or code" aria-label="Search advisors" />
+            <div class="filters" aria-label="Filter advisors by category">
+              <button class="filter active" type="button" data-filter="all">All</button>
+              <button class="filter" type="button" data-filter="traditional">Traditional</button>
+              <button class="filter" type="button" data-filter="health">Health</button>
+              <button class="filter" type="button" data-filter="wealth">Wealth</button>
+            </div>
+          </div>
+
+          <div class="empty" id="emptyState">No advisors match your current search. Try another name, location, or filter.</div>
+
+          <div class="agent-grid" id="agentGrid">
+            <article class="agent-card" data-category="traditional" data-name="kit jasper p garcia" data-location="dumaguete city" data-code="390477">
+              <div class="agent-meta">
+                <span class="pill">Traditional</span>
+                <span class="agent-code">Code 390477</span>
+              </div>
+              <div class="profile-row">
+                <img class="profile-thumb" src="../profile_prince2.png" alt="Kit Jasper P. Garcia" />
+                <div>
+                  <h3>Kit Jasper P. Garcia</h3>
+                  <p class="agent-role">Financial Advisor</p>
+                </div>
+              </div>
+              <ul class="agent-list">
+                <li>Dumaguete City, Negros Oriental</li>
+                <li>Life and protection planning specialist</li>
+                <li>Products: HealthFlex, Life protection, savings planning</li>
+              </ul>
+              <div class="agent-actions">
+                <a class="link-btn primary-link" href="mailto:prince_p_garcia@manulife.com.ph">Email</a>
+                <a class="link-btn" href="tel:+639630316286">Call</a>
+                <a class="link-btn" href="../">View profile</a>
+              </div>
+            </article>
+
+            <article class="agent-card" data-category="health" data-name="maria del rosario santos" data-location="cebu city" data-code="410281">
+              <div class="agent-meta">
+                <span class="pill">Health</span>
+                <span class="agent-code">Code 410281</span>
+              </div>
+              <div class="profile-row">
+                <img class="profile-thumb" src="../model.webp" alt="Maria del Rosario Santos" />
+                <div>
+                  <h3>Maria del Rosario Santos</h3>
+                  <p class="agent-role">Health Coverage Advisor</p>
+                </div>
+              </div>
+              <ul class="agent-list">
+                <li>Cebu City, Central Visayas</li>
+                <li>Focused on critical illness and hospital protection</li>
+                <li>Products: HealthFlex, hospital income, riders</li>
+              </ul>
+              <div class="agent-actions">
+                <a class="link-btn primary-link" href="mailto:maria.santos@manulife.com.ph">Email</a>
+                <a class="link-btn" href="tel:+639171234567">Call</a>
+                <a class="link-btn" href="#">Book consult</a>
+              </div>
+            </article>
+
+            <article class="agent-card" data-category="wealth" data-name="james anderson cruz" data-location="iloilo city" data-code="442105">
+              <div class="agent-meta">
+                <span class="pill">Wealth</span>
+                <span class="agent-code">Code 442105</span>
+              </div>
+              <div class="profile-row">
+                <img class="profile-thumb" src="../profile_prince.jpg" alt="James Anderson Cruz" />
+                <div>
+                  <h3>James Anderson Cruz</h3>
+                  <p class="agent-role">Wealth Planning Advisor</p>
+                </div>
+              </div>
+              <ul class="agent-list">
+                <li>Iloilo City, Western Visayas</li>
+                <li>Supports retirement and long-term savings planning</li>
+                <li>Products: wealth accumulation, protection and legacy</li>
+              </ul>
+              <div class="agent-actions">
+                <a class="link-btn primary-link" href="mailto:james.cruz@manulife.com.ph">Email</a>
+                <a class="link-btn" href="tel:+639188765432">Call</a>
+                <a class="link-btn" href="#">Book consult</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="page-width">KJScale Life • Licensed Manulife support and advisor coordination</div>
+    </footer>
+
+    <script>
+      const searchInput = document.getElementById('searchInput');
+      const cards = [...document.querySelectorAll('.agent-card')];
+      const filterButtons = [...document.querySelectorAll('.filter')];
+      const emptyState = document.getElementById('emptyState');
+
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const category = card.dataset.category;
+          const haystack = [
+            card.dataset.name,
+            card.dataset.location,
+            card.dataset.code,
+            card.textContent
+          ].join(' ').toLowerCase();
+
+          const matchesFilter = activeFilter === 'all' || category === activeFilter;
+          const matchesSearch = !query || haystack.includes(query);
+          const show = matchesFilter && matchesSearch;
+
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        emptyState.classList.toggle('visible', visibleCount === 0);
+      }
+
+      filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          filterButtons.forEach((btn) => btn.classList.toggle('active', btn === button));
+          activeFilter = button.dataset.filter;
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+      applyFilters();
+    </script>
+  </body>
+</html>
