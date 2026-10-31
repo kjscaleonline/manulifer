@@ -13,11 +13,9 @@
       :root {
         --green: #087348;
         --deep: #07583d;
-        --mint: #e7f5ee;
-        --ink: #20332d;
         --muted: #53665d;
         --line: #d8e5dc;
-        --shadow: 0 12px 30px rgba(20, 60, 33, 0.08);
+        --soft: #f5f8f5;
       }
 
       * { box-sizing: border-box; }
@@ -25,15 +23,15 @@
         margin: 0;
         padding: 0;
         font-family: "Libre Franklin", sans-serif;
-        background: #f5f8f5;
-        color: var(--ink);
+        background: var(--soft);
+        color: #20332d;
       }
 
       a { color: inherit; text-decoration: none; }
       img { display: block; max-width: 100%; }
 
       .page-width {
-        width: min(100% - 2rem, 1180px);
+        width: min(100% - 1.25rem, 1180px);
         margin: 0 auto;
       }
 
@@ -50,7 +48,6 @@
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        gap: 1rem;
         min-height: 76px;
       }
 
@@ -58,7 +55,6 @@
         display: inline-flex;
         align-items: center;
         gap: 0.8rem;
-        min-width: 0;
       }
 
       .brand-mark {
@@ -68,7 +64,7 @@
       }
 
       .brand-copy {
-        line-height: 1.2;
+        line-height: 1.15;
       }
 
       .brand-copy strong {
@@ -86,25 +82,27 @@
         text-transform: uppercase;
       }
 
-      .form-main {
-        padding: 2rem 0 3rem;
+      .page-body {
+        padding: 1.25rem 0 2rem;
       }
 
-      .form-shell {
-        max-width: 680px;
+      .embed-wrap {
+        width: min(100%, 640px);
         margin: 0 auto;
-        background: rgba(255,255,255,0.6);
+        background: rgba(255,255,255,0.8);
         border: 1px solid rgba(7, 88, 61, 0.08);
-        border-radius: 20px;
-        box-shadow: var(--shadow);
+        border-radius: 18px;
+        box-shadow: 0 12px 30px rgba(20, 60, 33, 0.08);
         overflow: hidden;
       }
 
-      .google-form {
-        width: 100%;
-        min-height: 1675px;
-        border: 0;
+      .embed-wrap iframe {
         display: block;
+        width: 100%;
+        max-width: 100%;
+        height: 1675px;
+        border: 0;
+        margin: 0;
         background: #fff;
       }
 
@@ -115,14 +113,18 @@
         font-size: 0.9rem;
       }
 
-      @media (max-width: 700px) {
-        .form-main {
-          padding: 1rem 0 2rem;
+      @media (max-width: 640px) {
+        .page-body {
+          padding: 0.75rem 0 1.5rem;
         }
-        .form-shell {
-          border-radius: 0;
-          border-left: 0;
-          border-right: 0;
+
+        .embed-wrap {
+          width: calc(100% - 0.75rem);
+          border-radius: 12px;
+        }
+
+        .embed-wrap iframe {
+          height: 1720px;
         }
       }
     </style>
@@ -140,15 +142,17 @@
       </div>
     </header>
 
-    <main class="form-main">
-      <div class="form-shell">
+    <main class="page-body">
+      <div class="embed-wrap">
         <iframe
-          class="google-form"
           src="https://docs.google.com/forms/d/e/1FAIpQLSf4bH9m8v_AMcz6Rw_E3DLUMisGB23sIsZNGzqyX_YFRlD_gA/viewform?embedded=true"
-          title="Agent form"
-          loading="lazy"
-          allowfullscreen
-          >Loading…</iframe>
+          width="640"
+          height="1675"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="KJScale Life Agent Form"
+        >Loading…</iframe>
       </div>
     </main>
 
