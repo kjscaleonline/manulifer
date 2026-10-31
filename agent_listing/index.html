@@ -50,7 +50,7 @@
       .topbar {
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: flex-start;
         gap: 1rem;
         min-height: 76px;
       }
@@ -85,40 +85,6 @@
         font-size: 0.7rem;
         letter-spacing: 0.12em;
         text-transform: uppercase;
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        gap: 1.4rem;
-        font-weight: 600;
-        color: var(--muted);
-      }
-
-      .nav a {
-        position: relative;
-        padding: 0.5rem 0.1rem;
-      }
-
-      .nav a::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -0.55rem;
-        height: 2px;
-        background: var(--green);
-        opacity: 0;
-        transition: opacity 0.2s ease;
-      }
-
-      .nav a:hover::after,
-      .nav a.active::after {
-        opacity: 1;
-      }
-
-      .nav a.active {
-        color: var(--deep);
       }
 
       .hero {
@@ -465,9 +431,6 @@
       }
 
       @media (max-width: 640px) {
-        .nav {
-          display: none;
-        }
         .agent-grid {
           grid-template-columns: 1fr;
         }
@@ -490,13 +453,6 @@
             <small>Manulife</small>
           </span>
         </a>
-
-        <nav class="nav" aria-label="Main navigation">
-          <a href="../" class="active">Home</a>
-          <a href="../#advisors-view">Advisors</a>
-          <a href="../#products-view">Products</a>
-          <a href="../#about">About</a>
-        </nav>
       </div>
     </header>
 
