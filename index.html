@@ -3,84 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manulife | Start with a Person</title>
+    <title>Manulife Philippines | Start with a Person</title>
     <style>
       :root {
-        --manulife-blue: #0b3d91;
-        --manulife-red: #d62828;
-        --manulife-gold: #f4c95d;
-        --manulife-navy: #102a43;
-        --soft-cream: #f5f2ea;
-        --card: #ffffff;
-        --line: #e8edf5;
-        --text: #17324d;
-        --muted: #53677d;
-        --shadow: 0 18px 40px rgba(15, 39, 73, 0.12);
+        --manulife-blue: #0d3a7a;
+        --manulife-mid: #143f79;
+        --manulife-cyan: #38d9d5;
+        --manulife-cyan-2: #52d9cb;
+        --manulife-gold: #f1c75d;
+        --manulife-navy: #112a43;
+        --bg: #f2f4f7;
+        --panel: #ffffff;
+        --text: #1d2d3d;
+        --muted: #5e7186;
+        --line: #dde6f0;
+        --shadow: 0 18px 40px rgba(17, 42, 67, 0.12);
       }
 
       * { box-sizing: border-box; }
-
       html { scroll-behavior: smooth; }
-
       body {
         margin: 0;
         font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(180deg, #f4f7fb 0%, #f8fafc 18%, #f2f2f2 100%);
         color: var(--text);
-        background: linear-gradient(180deg, #edf5ff 0%, #ffffff 18%, #f8f6f2 100%);
       }
-
-      img { max-width: 100%; display: block; }
-      a { text-decoration: none; }
+      img { display: block; max-width: 100%; }
+      a { color: inherit; text-decoration: none; }
 
       .container {
-        width: min(1180px, calc(100% - 32px));
+        width: min(1180px, calc(100% - 36px));
         margin: 0 auto;
       }
 
       .topbar {
-        background: rgba(255, 255, 255, 0.92);
-        border-bottom: 1px solid var(--line);
+        background: rgba(255,255,255,0.88);
+        border-bottom: 1px solid rgba(17,42,67,0.08);
         position: sticky;
         top: 0;
-        z-index: 10;
-        backdrop-filter: blur(8px);
+        z-index: 20;
+        backdrop-filter: blur(10px);
       }
 
       .topbar-inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
         min-height: 78px;
+        gap: 20px;
       }
 
       .brand {
-        display: inline-flex;
+        display: flex;
         align-items: center;
         gap: 12px;
         font-weight: 700;
-        color: var(--manulife-blue);
       }
 
       .brand-mark {
-        width: 42px;
-        height: 42px;
+        width: 34px;
+        height: 34px;
+        background: linear-gradient(135deg, #0d3a7a, #1f5fc5);
+        color: white;
         border-radius: 12px;
         display: grid;
         place-items: center;
-        background: linear-gradient(135deg, var(--manulife-blue), #2f6fde);
-        color: white;
-        font-size: 1.1rem;
-        box-shadow: 0 10px 22px rgba(11, 61, 145, 0.2);
+        font-size: 1.2rem;
+        box-shadow: 0 8px 18px rgba(13,58,122,0.24);
       }
 
-      .brand small {
-        display: block;
-        color: var(--muted);
-        font-weight: 600;
+      .brand-name {
+        font-size: 1.05rem;
+        color: var(--manulife-blue);
+        display: flex;
+        flex-direction: column;
+        line-height: 1.05;
+      }
+
+      .brand-name small {
+        font-size: 0.62rem;
+        font-weight: 700;
         letter-spacing: 0.08em;
+        color: var(--muted);
         text-transform: uppercase;
-        font-size: 0.66rem;
       }
 
       .nav {
@@ -92,201 +97,287 @@
 
       .nav a {
         color: var(--muted);
-        font-size: 0.95rem;
         font-weight: 600;
+        font-size: 0.96rem;
       }
 
       .nav a:hover { color: var(--manulife-blue); }
 
       .nav-cta {
-        background: linear-gradient(135deg, var(--manulife-blue), #1d5ad8);
+        background: linear-gradient(135deg, var(--manulife-blue), #255ab8);
         color: white !important;
-        padding: 12px 18px;
+        padding: 12px 22px;
         border-radius: 999px;
-        box-shadow: 0 12px 24px rgba(11, 61, 145, 0.2);
+        box-shadow: 0 12px 22px rgba(13,58,122,0.18);
       }
 
-      .hero { padding: 42px 0 26px; }
-
-      .hero-inner {
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        gap: 36px;
-        align-items: center;
+      .hero-shell {
+        background: #f8fafc;
+        padding: 38px 0 0;
       }
 
-      .eyebrow {
-        display: inline-flex;
+      .hero-panel {
+        background: rgba(255,255,255,0.76);
+        border: 1px solid var(--line);
+        border-radius: 32px;
+        padding: 18px 20px 0;
+        box-shadow: 0 10px 24px rgba(17,42,67,0.04);
+      }
+
+      .hero-mark {
+        position: relative;
+        width: min(100%, 980px);
+        height: 560px;
+        margin: 0 auto;
+        background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+        overflow: hidden;
+      }
+
+      .orbit {
+        position: absolute;
+        inset: 40px auto auto 50%;
+        width: 700px;
+        height: 420px;
+        transform: translateX(-50%);
+        border-radius: 50%;
+        border: 18px solid rgba(19, 62, 118, 0.9);
+        border-left-color: rgba(19,62,118,0.2);
+        border-top-color: rgba(19,62,118,0.12);
+        border-right-color: rgba(56,217,213,0.95);
+        border-bottom-color: rgba(56,217,213,0.95);
+        opacity: 0.95;
+      }
+
+      .orbit::before {
+        content: "";
+        position: absolute;
+        width: 44px;
+        height: 44px;
+        background: var(--manulife-blue);
+        border-radius: 50%;
+        left: 18px;
+        top: 160px;
+        box-shadow: 0 0 0 12px rgba(13,58,122,0.14);
+      }
+
+      .orbit::after {
+        content: "";
+        position: absolute;
+        width: 58px;
+        height: 58px;
+        background: linear-gradient(135deg, #1a2f64, #1d5bbe);
+        border-radius: 50%;
+        right: 22px;
+        bottom: 30px;
+        box-shadow: 0 0 0 12px rgba(13,58,122,0.12);
+      }
+
+      .mark-kj {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 500px;
+        height: 500px;
+        transform: translate(-50%, -50%);
+      }
+
+      .mark-kj .k {
+        position: absolute;
+        left: 72px;
+        top: 58px;
+        width: 230px;
+        height: 350px;
+        background: linear-gradient(180deg, #081f4e 0%, #123e7a 100%);
+        border-radius: 24px 24px 32px 32px;
+        transform: skewX(-18deg);
+        box-shadow: 30px 0 0 rgba(8, 31, 78, 0.92);
+      }
+
+      .mark-kj .k::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0));
+        border-radius: inherit;
+      }
+
+      .mark-kj .j {
+        position: absolute;
+        right: 68px;
+        bottom: 48px;
+        width: 230px;
+        height: 230px;
+        background: linear-gradient(135deg, #41d4d8 0%, #3ec9d1 100%);
+        transform: skewY(-12deg) rotate(90deg);
+        border-radius: 26px;
+        clip-path: polygon(0 0, 84% 0, 100% 30%, 100% 100%, 0 100%);
+      }
+
+      .mark-kj .j::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 88px;
+        height: 88px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 18px;
+      }
+
+      .mark-kj .arrow {
+        position: absolute;
+        right: 38px;
+        top: 155px;
+        width: 180px;
+        height: 180px;
+        border-top: 18px solid var(--manulife-cyan);
+        border-right: 18px solid var(--manulife-cyan);
+        transform: rotate(35deg);
+        border-radius: 0 24px 0 0;
+      }
+
+      .mark-kj .arrow::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-left: 42px solid transparent;
+        border-right: 42px solid transparent;
+        border-bottom: 55px solid var(--manulife-cyan);
+        right: -22px;
+        top: -26px;
+        transform: rotate(45deg);
+      }
+
+      .hero-caption {
+        text-align: center;
+        padding: 30px 20px 24px;
+      }
+
+      .hero-caption h1 {
+        margin: 0 0 10px;
+        font-size: clamp(2rem, 2.8vw, 3rem);
+        color: var(--manulife-navy);
+        letter-spacing: -0.05em;
+      }
+
+      .hero-caption p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.04rem;
+        line-height: 1.7;
+      }
+
+      .featured-wrap {
+        padding: 34px 0 20px;
+      }
+
+      .featured-card {
+        background: linear-gradient(135deg, #0e367b 0%, #1d5bb2 35%, #0f245b 100%);
+        border-radius: 30px;
+        color: white;
+        padding: 26px 28px;
+        box-shadow: 0 18px 36px rgba(13,58,122,0.18);
+      }
+
+      .featured-head {
+        display: flex;
+        justify-content: space-between;
         align-items: center;
-        gap: 10px;
-        background: rgba(11, 61, 145, 0.08);
-        color: var(--manulife-blue);
-        border: 1px solid rgba(11, 61, 145, 0.12);
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .featured-head h2 {
+        margin: 0;
+        font-size: clamp(1.35rem, 2vw, 2rem);
+        letter-spacing: -0.04em;
+      }
+
+      .badge {
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.18);
         border-radius: 999px;
-        padding: 8px 14px;
-        font-size: 0.77rem;
-        font-weight: 700;
+        padding: 8px 12px;
+        font-size: 0.75rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
       }
 
-      .hero h1 {
-        margin: 18px 0 16px;
-        font-size: clamp(2.3rem, 4vw, 4.2rem);
-        line-height: 1.05;
-        letter-spacing: -0.05em;
-        color: var(--manulife-navy);
+      .product-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
       }
 
-      .hero h1 .accent { color: var(--manulife-blue); }
-
-      .hero p {
-        max-width: 600px;
-        margin: 0 0 26px;
-        font-size: 1.08rem;
-        line-height: 1.7;
-        color: var(--muted);
+      .product-item {
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 22px;
+        padding: 18px 18px 16px;
       }
 
-      .actions {
-        display: flex;
-        gap: 14px;
-        flex-wrap: wrap;
-        margin-bottom: 28px;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 14px 22px;
-        border-radius: 999px;
+      .product-item .tag {
+        display: inline-block;
+        margin-bottom: 12px;
+        background: rgba(56,217,213,0.14);
+        color: #b7fff8;
+        font-size: 0.72rem;
         font-weight: 700;
-        border: 1px solid transparent;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 7px 10px;
+        border-radius: 999px;
       }
 
-      .btn.primary {
-        background: linear-gradient(135deg, var(--manulife-red), #ff6a5a);
-        color: white;
-        box-shadow: 0 16px 28px rgba(214, 40, 40, 0.2);
+      .product-item h3 {
+        margin: 0 0 10px;
+        font-size: 1.15rem;
       }
 
-      .btn.secondary {
-        background: white;
-        color: var(--manulife-blue);
-        border-color: rgba(11, 61, 145, 0.18);
+      .product-item p {
+        margin: 0;
+        line-height: 1.7;
+        color: rgba(255,255,255,0.82);
       }
 
-      .hero-metrics {
-        display: flex;
-        align-items: center;
-        gap: 22px;
-        flex-wrap: wrap;
+      .section {
+        padding: 58px 0;
       }
-
-      .metric { min-width: 150px; }
-
-      .metric strong {
-        display: block;
-        font-size: clamp(1.1rem, 2vw, 1.8rem);
-        color: var(--manulife-blue);
-      }
-
-      .metric span {
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      .hero-visual {
-        position: relative;
-        padding: 26px;
-      }
-
-      .visual-card {
-        position: relative;
-        background: linear-gradient(180deg, #ffffff, #edf4ff);
-        border: 1px solid rgba(11, 61, 145, 0.08);
-        border-radius: 30px;
-        box-shadow: var(--shadow);
-        overflow: hidden;
-      }
-
-      .visual-card::before {
-        content: "";
-        position: absolute;
-        width: 210px;
-        height: 210px;
-        background: radial-gradient(circle, rgba(244, 201, 93, 0.42), rgba(244, 201, 93, 0) 65%);
-        right: -30px;
-        top: -30px;
-      }
-
-      .visual-card img {
-        width: 100%;
-        min-height: 430px;
-        object-fit: cover;
-      }
-
-      .floating-badge {
-        position: absolute;
-        right: -10px;
-        bottom: 18px;
-        background: white;
-        border: 1px solid rgba(11, 61, 145, 0.1);
-        box-shadow: var(--shadow);
-        border-radius: 18px;
-        padding: 14px 18px;
-        max-width: 210px;
-      }
-
-      .floating-badge strong {
-        display: block;
-        color: var(--manulife-navy);
-        font-size: 1.2rem;
-      }
-
-      .floating-badge span {
-        color: var(--muted);
-        font-size: 0.82rem;
-      }
-
-      .banner { padding: 12px 0 0; }
-
-      .banner img {
-        width: 100%;
-        height: auto;
-        border-radius: 24px 24px 0 0;
-        box-shadow: 0 16px 30px rgba(17, 35, 52, 0.08);
-      }
-
-      .section { padding: 76px 0; }
 
       .section-header {
         display: flex;
         justify-content: space-between;
-        align-items: end;
         gap: 18px;
-        margin-bottom: 28px;
+        align-items: end;
+        margin-bottom: 26px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(13,58,122,0.08);
+        color: var(--manulife-blue);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
       }
 
       .section-header h2 {
         margin: 0;
+        font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+        letter-spacing: -0.05em;
         color: var(--manulife-navy);
-        font-size: clamp(1.8rem, 3vw, 2.8rem);
-        line-height: 1.1;
       }
 
       .section-header p {
         margin: 0;
+        max-width: 560px;
         color: var(--muted);
-        max-width: 540px;
         line-height: 1.7;
-      }
-
-      .advisor-layout {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 28px;
       }
 
       .advisor-profile {
@@ -298,27 +389,30 @@
       }
 
       .profile-header {
-        background: linear-gradient(135deg, #113f8b, #2673d8);
+        background: linear-gradient(135deg, #102d63, #1f5db3);
         color: white;
-        padding: 28px 30px 20px;
+        padding: 26px 28px 18px;
       }
 
       .profile-header h3 {
-        margin: 0 0 6px;
-        font-size: clamp(1.4rem, 2vw, 2rem);
+        margin: 0 0 5px;
+        font-size: clamp(1.5rem, 2vw, 2.2rem);
       }
 
       .profile-header span {
         display: inline-block;
-        font-size: 0.8rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        background: rgba(255,255,255,0.12);
+        background: rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.2);
         padding: 8px 12px;
         border-radius: 999px;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
 
-      .profile-body { padding: 26px 30px 30px; }
+      .profile-body {
+        padding: 26px 28px 28px;
+      }
 
       .profile-content {
         display: grid;
@@ -331,9 +425,9 @@
       .profile-content img {
         width: 170px;
         height: 170px;
-        border-radius: 26px;
         object-fit: cover;
-        box-shadow: 0 18px 26px rgba(15, 39, 73, 0.12);
+        border-radius: 24px;
+        box-shadow: 0 16px 26px rgba(17,42,67,0.12);
       }
 
       .profile-meta {
@@ -350,11 +444,8 @@
       }
 
       .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
-
       .meta-row span { color: var(--muted); }
-
       .meta-row strong {
-        font-size: 0.95rem;
         text-align: right;
         color: var(--manulife-navy);
       }
@@ -367,84 +458,40 @@
 
       .contact-item {
         background: #f6f9ff;
-        border: 1px solid #e5efff;
+        border: 1px solid #e2ebfb;
         border-radius: 18px;
         padding: 16px 18px;
       }
 
       .contact-item label {
         display: block;
-        margin-bottom: 8px;
-        color: var(--muted);
-        font-size: 0.76rem;
+        margin-bottom: 7px;
+        font-size: 0.72rem;
         letter-spacing: 0.08em;
         text-transform: uppercase;
+        color: var(--muted);
       }
 
       .contact-item strong {
+        line-height: 1.6;
         color: var(--manulife-navy);
-        line-height: 1.5;
-      }
-
-      .products { padding-top: 10px; }
-
-      .product-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 20px;
-      }
-
-      .product-card {
-        background: white;
-        border: 1px solid var(--line);
-        border-radius: 24px;
-        padding: 24px 20px;
-        box-shadow: 0 10px 24px rgba(15, 39, 73, 0.04);
-      }
-
-      .product-icon {
-        width: 54px;
-        height: 54px;
-        display: grid;
-        place-items: center;
-        border-radius: 16px;
-        background: linear-gradient(135deg, rgba(11,61,145,0.12), rgba(244,201,93,0.2));
-        font-size: 1.6rem;
-        margin-bottom: 18px;
-      }
-
-      .product-card h3 {
-        margin: 0 0 10px;
-        color: var(--manulife-navy);
-        font-size: 1.2rem;
-      }
-
-      .product-card p {
-        color: var(--muted);
-        line-height: 1.7;
-        margin: 0 0 18px;
-      }
-
-      .product-card a {
-        color: var(--manulife-blue);
-        font-weight: 700;
       }
 
       .cta-panel {
-        background: linear-gradient(135deg, #0b3d91 0%, #164fb8 100%);
-        border-radius: 28px;
-        padding: 30px 28px;
+        margin-top: 12px;
+        background: linear-gradient(135deg, #0d3a7a, #1b5ecf);
+        border-radius: 30px;
+        padding: 28px 24px;
         color: white;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 20px;
-        box-shadow: 0 22px 36px rgba(11, 61, 145, 0.22);
+        gap: 18px;
       }
 
       .cta-panel h3 {
         margin: 0 0 8px;
-        font-size: clamp(1.5rem, 2vw, 2.4rem);
+        font-size: clamp(1.5rem, 2vw, 2.2rem);
       }
 
       .cta-panel p {
@@ -452,30 +499,42 @@
         color: rgba(255,255,255,0.8);
       }
 
-      .footer-banner {
-        margin-top: 50px;
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 22px;
+        border-radius: 999px;
+        font-weight: 700;
       }
 
-      .footer-banner img {
-        width: 100%;
-        height: auto;
-        display: block;
+      .btn.primary {
+        background: linear-gradient(135deg, #f25d5d, #f06a45);
+        color: white;
+        box-shadow: 0 16px 24px rgba(242,93,93,0.2);
+      }
+
+      .footer-banner {
+        margin-top: 40px;
       }
 
       @media (max-width: 980px) {
-        .hero-inner,
-        .product-grid,
-        .contact-grid {
+        .product-row,
+        .contact-grid,
+        .profile-content {
           grid-template-columns: 1fr;
         }
 
         .section-header,
+        .featured-head,
         .cta-panel {
           display: block;
         }
 
-        .section-header { margin-bottom: 24px; }
-        .cta-panel { text-align: center; }
+        .section-header h2,
+        .section-header p {
+          margin-bottom: 12px;
+        }
       }
 
       @media (max-width: 760px) {
@@ -484,32 +543,53 @@
           padding: 18px 0;
         }
 
-        .nav { justify-content: center; }
-        .hero { padding-top: 26px; }
-
-        .profile-content {
-          grid-template-columns: 1fr;
+        .nav {
+          justify-content: center;
         }
 
-        .profile-content img {
-          margin: 0 auto;
+        .hero-mark {
+          height: 420px;
         }
 
-        .actions {
-          flex-direction: column;
-          align-items: stretch;
+        .orbit {
+          width: 540px;
+          height: 300px;
         }
 
-        .btn { width: 100%; }
+        .mark-kj {
+          width: 380px;
+          height: 380px;
+        }
+
+        .mark-kj .k {
+          left: 34px;
+          top: 50px;
+          width: 180px;
+          height: 270px;
+        }
+
+        .mark-kj .j {
+          right: 36px;
+          bottom: 34px;
+          width: 180px;
+          height: 180px;
+        }
+
+        .mark-kj .arrow {
+          right: 22px;
+          top: 110px;
+          width: 130px;
+          height: 130px;
+        }
       }
     </style>
   </head>
   <body>
     <header class="topbar">
       <div class="container topbar-inner">
-        <div class="brand" aria-label="Manulife partnership brand">
+        <div class="brand" aria-label="Manulife logo and brand">
           <div class="brand-mark">M</div>
-          <div>
+          <div class="brand-name">
             <span>Manulife</span>
             <small>Kjscale Partnership</small>
           </div>
@@ -517,7 +597,7 @@
 
         <nav class="nav" aria-label="Main navigation">
           <a href="#home">Home</a>
-          <a href="#advisors">Advisors</a>
+          <a href="#advisors">Advisor</a>
           <a href="#products">Products</a>
           <a href="#insights">Insights</a>
           <a href="#contact" class="nav-cta">Talk to an Advisor</a>
@@ -526,55 +606,54 @@
     </header>
 
     <main>
-      <section class="hero" id="home">
-        <div class="container hero-inner">
-          <div>
-            <div class="eyebrow">Trusted by people, guided by advisors</div>
-            <h1>
-              Start with a person.<br />
-              Grow with <span class="accent">confidence</span>.
-            </h1>
-            <p>
-              Manulife and Kjscale help individuals and families protect what matters most,
-              build long-term wealth, and move forward with peace of mind. Explore solutions
-              designed around real life goals and personal milestones.
-            </p>
-
-            <div class="actions">
-              <a class="btn primary" href="#advisors">Choose an advisor</a>
-              <a class="btn secondary" href="#products">View listing product</a>
-            </div>
-
-            <div class="hero-metrics" aria-label="Key statistics">
-              <div class="metric">
-                <strong>1:1</strong>
-                <span>Personal support</span>
-              </div>
-              <div class="metric">
-                <strong>24/7</strong>
-                <span>Client guidance</span>
-              </div>
-              <div class="metric">
-                <strong>100%</strong>
-                <span>Life-first approach</span>
-              </div>
+      <section class="hero-shell" id="home">
+        <div class="container hero-panel">
+          <div class="hero-mark" aria-label="KJ logo design">
+            <div class="orbit"></div>
+            <div class="mark-kj" aria-hidden="true">
+              <div class="k"></div>
+              <div class="arrow"></div>
+              <div class="j"></div>
             </div>
           </div>
 
-          <div class="hero-visual" aria-label="Partnership and lifestyle image">
-            <div class="visual-card">
-              <img src="model.webp" alt="Manulife lifestyle illustration" />
-            </div>
-            <div class="floating-badge">
-              <strong>Better outcomes</strong>
-              <span>Insurance, savings, health &amp; retirement support</span>
-            </div>
+          <div class="hero-caption">
+            <h1>Manulife Philippines, guided with clarity</h1>
+            <p>
+              Personalized protection and financial solutions for life milestones, family security,
+              and long-term peace of mind.
+            </p>
           </div>
         </div>
       </section>
 
-      <div class="banner container" aria-label="Kjscale logo banner">
-        <img src="kjscalehead.svg" alt="Kjscale and Manulife partnership header" />
+      <div class="container featured-wrap">
+        <div class="featured-card">
+          <div class="featured-head">
+            <h2>Featured product solutions</h2>
+            <div class="badge">Featured</div>
+          </div>
+
+          <div class="product-row" id="products">
+            <article class="product-item">
+              <div class="tag">Savings</div>
+              <h3>Manulife Seasons 100</h3>
+              <p>Long-term wealth-building designed for milestones, future goals, and a more confident tomorrow.</p>
+            </article>
+
+            <article class="product-item">
+              <div class="tag">Protection</div>
+              <h3>Manulife Freedom</h3>
+              <p>Flexible coverage that helps protect your family while adapting to life’s changing priorities.</p>
+            </article>
+
+            <article class="product-item">
+              <div class="tag">Health</div>
+              <h3>Manulife Healthflex</h3>
+              <p>Comprehensive health support that gives more confidence in everyday care and major medical needs.</p>
+            </article>
+          </div>
+        </div>
       </div>
 
       <section class="section" id="advisors">
@@ -585,120 +664,72 @@
               <h2>Available advisor</h2>
             </div>
             <p>
-              Our advisor helps you choose the right solutions, simplify complex decisions,
-              and guide you every step of the way toward your goals.
+              Meet an advisor who can help you match your goals to the right Manulife product and plan with confidence.
             </p>
           </div>
 
-          <div class="advisor-layout">
-            <aside class="advisor-profile" aria-label="Advisor profile card">
-              <div class="profile-header">
-                <span>Advisor profile</span>
-                <h3>Kit Jasper P. Garcia</h3>
-              </div>
-
-              <div class="profile-body">
-                <div class="profile-content">
-                  <img src="profile_prince.jpg" alt="Kit Jasper P. Garcia photo" />
-                  <div class="profile-meta">
-                    <div class="meta-row">
-                      <span>Advisor Code</span>
-                      <strong>390477</strong>
-                    </div>
-                    <div class="meta-row">
-                      <span>Advisor License</span>
-                      <strong>Traditional Products</strong>
-                    </div>
-                    <div class="meta-row">
-                      <span>Date of Tagging</span>
-                      <strong>October 19, 2026</strong>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="contact-grid" id="contact">
-                  <div class="contact-item">
-                    <label>Email</label>
-                    <strong>prince_p_garcia@manulife.com.ph</strong>
-                  </div>
-                  <div class="contact-item">
-                    <label>Phone Number</label>
-                    <strong>09630316286</strong>
-                  </div>
-                  <div class="contact-item">
-                    <label>Current Address</label>
-                    <strong>Calindagan, Dumaguete City 6200</strong>
-                  </div>
-                  <div class="contact-item">
-                    <label>Social Media</label>
-                    <strong>Facebook</strong>
-                  </div>
-                </div>
-              </div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section class="section products" id="products">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <div class="eyebrow">Product solutions</div>
-              <h2>Thoughtful protection and growth options</h2>
+          <aside class="advisor-profile" aria-label="Advisor profile card">
+            <div class="profile-header">
+              <span>Advisor profile</span>
+              <h3>Kit Jasper P. Garcia</h3>
             </div>
-            <p>
-              Choose from tailored financial solutions that support security today and the future
-              you want to build for yourself and your family.
-            </p>
-          </div>
 
-          <div class="product-grid" id="insights">
-            <article class="product-card">
-              <div class="product-icon">🛡️</div>
-              <h3>Life Insurance</h3>
-              <p>Protect your loved ones with reliable life insurance plans that can provide financial stability when it matters most.</p>
-              <a href="#">View listing product</a>
-            </article>
+            <div class="profile-body">
+              <div class="profile-content">
+                <img src="profile_prince.jpg" alt="Kit Jasper P. Garcia photo" />
+                <div class="profile-meta">
+                  <div class="meta-row">
+                    <span>Advisor Code</span>
+                    <strong>390477</strong>
+                  </div>
+                  <div class="meta-row">
+                    <span>Advisor License</span>
+                    <strong>Traditional Products</strong>
+                  </div>
+                  <div class="meta-row">
+                    <span>Date of Tagging</span>
+                    <strong>October 19, 2026</strong>
+                  </div>
+                </div>
+              </div>
 
-            <article class="product-card">
-              <div class="product-icon">💙</div>
-              <h3>Health Coverage</h3>
-              <p>Reduce uncertainty with accelerated protection and wellness-focused plans designed around everyday needs.</p>
-              <a href="#">View listing product</a>
-            </article>
-
-            <article class="product-card">
-              <div class="product-icon">📈</div>
-              <h3>Savings &amp; Investments</h3>
-              <p>Build a more confident financial future through disciplined savings and strategic wealth planning.</p>
-              <a href="#">View listing product</a>
-            </article>
-
-            <article class="product-card">
-              <div class="product-icon">🏦</div>
-              <h3>Retirement</h3>
-              <p>Prepare for a secure retirement with long-term plans that balance protection, income, and peace of mind.</p>
-              <a href="#">View listing product</a>
-            </article>
-          </div>
+              <div class="contact-grid" id="contact">
+                <div class="contact-item">
+                  <label>Email</label>
+                  <strong>prince_p_garcia@manulife.com.ph</strong>
+                </div>
+                <div class="contact-item">
+                  <label>Phone Number</label>
+                  <strong>09630316286</strong>
+                </div>
+                <div class="contact-item">
+                  <label>Current Address</label>
+                  <strong>Calindagan, Dumaguete City 6200</strong>
+                </div>
+                <div class="contact-item">
+                  <label>Social Media</label>
+                  <strong>Facebook</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <section class="section">
+      <section class="section" id="insights">
         <div class="container">
           <div class="cta-panel">
             <div>
-              <h3>Let’s build a future that feels secure.</h3>
-              <p>Talk to an advisor today and explore products that fit your life stage and goals.</p>
+              <h3>Let’s build a more secure future.</h3>
+              <p>Talk to an advisor and discover the right fit for your life, goals, and family protection needs.</p>
             </div>
-            <a class="btn primary" href="#contact">Talk to an advisor</a>
+            <a href="#contact" class="btn primary">Talk to an advisor</a>
           </div>
         </div>
       </section>
 
-      <div class="container footer-banner" aria-label="Manulife partnership footer banner">
-        <img src="kjscalefooter.svg" alt="Kjscale and Manulife partnership footer" />
+      <div class="container footer-banner">
+        <img src="kjscalefooter.svg" alt="Kjscale partnership footer banner" />
       </div>
     </main>
   </body>
