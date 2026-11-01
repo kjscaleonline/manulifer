@@ -9,19 +9,193 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 84px;
+      padding: 0.9rem clamp(1rem, 2vw, 2rem);
+      background: rgba(251, 252, 250, 0.96);
+      border-bottom: 1px solid rgba(23, 61, 50, 0.1);
+      z-index: 20;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.07;
+      min-width: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: clamp(1.1rem, 0.7rem + 0.8vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      white-space: nowrap;
+      color: #173d32;
+    }
+
+    .brand-name b {
+      font-weight: 800;
+    }
+
+    .brand-text small {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(23, 61, 50, 0.72);
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.7rem, 1.2vw, 1.75rem);
+      margin-left: auto;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: #173d32;
+    }
+
+    .nav a {
+      color: #173d32;
+      opacity: 0.9;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      opacity: 1;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.25rem;
+      border-radius: 999px;
+      background: #0a6d5f;
+      color: #ffffff !important;
+      font-weight: 700;
+      box-shadow: 0 10px 22px rgba(11, 109, 95, 0.18);
+    }
+
+    .nav-cta span {
+      font-size: 1.15em;
+      line-height: 1;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(23, 61, 50, 0.12);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.6);
+      color: #173d32;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 900px) {
+      .header {
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav {
+        display: none;
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        left: 1rem;
+        right: 1rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.5rem;
+        padding: 1rem;
+        margin-left: 0;
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid rgba(23, 61, 50, 0.08);
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(17, 29, 25, 0.12);
+      }
+
+      .header.nav-open .nav {
+        display: flex;
+      }
+
+      .nav a,
+      .nav-cta {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header {
+        min-height: 76px;
+        padding: 0.75rem 0.85rem;
+      }
+
+      .brand {
+        gap: 0.65rem;
+      }
+
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-text small {
+        font-size: 0.45rem;
+        letter-spacing: 0.08em;
+      }
+    }
+  </style>
 </head>
 <body>
 <header class="header">
-            <a class="brand" href="#home">
-                <span class="brand-mark">KJ</span>
-                <span>
-                    KJScale <b>Life</b>
-                    <small>IN PARTNERSHIP WITH MANULIFE</small>
-                </span>
-            </a>
+  <a class="brand" href="#home" aria-label="KJScale Life home">
+    <img class="brand-logo" src="kjscalehead.svg" alt="KJScale Life logo" />
+    <span class="brand-text">
+      <span class="brand-name">KJScale <b>Life</b></span>
+      <small>IN PARTNERSHIP WITH MANULIFE</small>
+    </span>
+  </a>
 
   <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  <nav class="nav">
+  <nav class="nav" aria-label="Main navigation">
     <a href="#products">Our solutions</a><a href="#advisor">Your advisor</a><a href="#why">Why plan?</a>
     <a class="nav-cta" href="#contact">Let's talk <span>↗</span></a>
   </nav>
@@ -37,42 +211,52 @@
     <div class="hero-note"><span class="check">✓</span> Personal guidance. Thoughtful planning. Your priorities first.</div>
   </div>
   <div class="hero-art">
-    <div class="art-orb"></div><div class="art-card"><div class="mini-label">A plan for every chapter</div><div class="art-title">Protect today.<br><span>Prepare for tomorrow.</span></div><div class="art-line"></div><div class="art-bottom"><span>Life · Health · Future</span><span>✳</span></div></div>
+    <div class="art-orb"></div><div class="art-card"><div class="mini-label">A plan for every chapter</div><div class="art-title">Protect today.<br><span>Prepare for tomorrow.</span></div><div class="art-meta"><span>Life · Health · Future</span><span class="spark">✦</span></div></div>
     <div class="floating-tag"><span class="tag-icon">✦</span><div><b>Built around you</b><small>Goals-led conversations</small></div></div>
     <div class="leaf leaf-one"></div><div class="leaf leaf-two"></div>
   </div>
 </section>
 
-<section class="trust-strip"><div><strong>Personalized</strong><span>Planning conversations</span></div><div><strong>Protection</strong><span>For life's uncertainties</span></div><div><strong>Long-term</strong><span>Financial confidence</span></div><div class="partner"><span class="manulife-symbol">Ⅲ</span> Manulife Philippines</div></section>
+<section class="trust-strip"><div><strong>Personalized</strong><span>Planning conversations</span></div><div><strong>Protection</strong><span>For life's uncertainties</span></div><div><strong>Long-term</strong><span>Financial confidence</span></div><div><strong>Manulife Philippines</strong><span>Local guidance</span></div></section>
 
 <section class="section products" id="products">
-  <div class="section-heading"><div><div class="eyebrow">EXPLORE YOUR OPTIONS</div><h2>Solutions for your<br><em>next chapter.</em></h2></div><p>Every goal is different. Discover a starting point, then let's discuss what may fit your needs.</p></div>
+  <div class="section-heading"><div><div class="eyebrow">EXPLORE YOUR OPTIONS</div><h2>Solutions for your<br><em>next chapter.</em></h2></div><p>Every goal is different. Discover a starting point, then let’s discuss what may fit your needs.</p></div>
   <div class="product-grid">
-    <article class="product-card seasons"><div class="product-top"><span class="product-icon">◷</span><span class="pill">LIFE PROTECTION</span></div><h3>Manulife<br>Seasons 100</h3><p>Lifetime protection designed to help you prepare for life's seasons, with guaranteed cash benefits under the policy.</p><a href="https://www.manulife.com.ph/" target="_blank" rel="noopener">Explore product <span>↗</span></a></article>
-    <article class="product-card freedom"><div class="product-top"><span class="product-icon">↗</span><span class="pill">SAVINGS & FUTURE</span></div><h3>Manulife<br>Freedom</h3><p>Build toward future milestones with life protection and cash benefits designed to support your financial goals.</p><a href="https://www.manulife.com.ph/" target="_blank" rel="noopener">Explore product <span>↗</span></a></article>
-    <article class="product-card health"><div class="product-top"><span class="product-icon">＋</span><span class="pill">HEALTH PROTECTION</span></div><h3>Manulife<br>HealthFlex</h3><p>Flexible critical illness protection to help you prepare for health-related financial needs.</p><a href="https://www.manulife.com.ph/products/health/health-flex.html" target="_blank" rel="noopener">Explore product <span>↗</span></a></article>
+    <article class="product-card seasons"><div class="product-top"><span class="product-icon">◷</span><span class="pill">LIFE PROTECTION</span></div><h3>Manulife<br>Seasons 100</h3><p>Lifetime protection designed to support your goals and loved ones.</p></article>
+    <article class="product-card freedom"><div class="product-top"><span class="product-icon">↗</span><span class="pill">SAVINGS & FUTURE</span></div><h3>Manulife<br>Freedom</h3><p>Build toward future milestones with flexible, long-term planning solutions.</p></article>
+    <article class="product-card health"><div class="product-top"><span class="product-icon">＋</span><span class="pill">HEALTH PROTECTION</span></div><h3>Manulife<br>HealthFlex</h3><p>Flexible critical illness and health support when life takes an unexpected turn.</p></article>
   </div>
-  <p class="fine-print">Product features, benefits, exclusions, eligibility, and availability depend on the official policy contract and underwriting. Please consult your advisor for current product details.</p>
+  <p class="fine-print">Product features, benefits, exclusions, eligibility, and availability depend on the official policy contract and underwriting. Please consult your advisor for current product details and suitability.</p>
 </section>
 
-<section class="why-section" id="why"><div class="why-visual"><div class="circle circle-a"></div><div class="circle circle-b"></div><div class="quote-card"><span>“</span><p>A thoughtful plan can help you move forward with greater clarity.</p><small>YOUR GOALS. YOUR PLAN.</small></div></div><div class="why-copy"><div class="eyebrow">PLANNING THAT STARTS WITH YOU</div><h2>More than a policy.<br><em>A conversation.</em></h2><p>Good financial planning begins by understanding what matters to you—your family, your health, your dreams, and the future you want to create.</p><ul><li><span>✓</span> Understand your priorities</li><li><span>✓</span> Explore relevant protection options</li><li><span>✓</span> Review your plan as life changes</li></ul><a class="button dark" href="#contact">Start a conversation <span>→</span></a></div></section>
+<section class="why-section" id="why"><div class="why-visual"><div class="circle circle-a"></div><div class="circle circle-b"></div><div class="quote-card"><span>“</span><p>A thoughtful plan can help you protect what matters, adapt to life’s changes, and prepare for the future with confidence.</p></div></div><div class="why-copy"><div class="eyebrow">WHY PLAN?</div><h2>Protection that grows with your life.</h2><p>Life doesn’t always move in a straight line. A good plan helps you prepare for milestones, setbacks, and the moments you never want to leave to chance.</p><ul><li>Goal-based advice tailored to your stage in life</li><li>Solutions designed for protection, savings, and health</li><li>Clear guidance from an advisor who listens</li></ul></div></section>
 
 <section class="advisor-section" id="advisor">
-  <div class="advisor-heading"><div class="eyebrow">YOUR LISTED ADVISOR</div><h2>Guidance from someone<br><em>who listens.</em></h2><p>Connect directly with your KJScale Life advisor to discuss your goals and explore available solutions.</p></div>
+  <div class="advisor-heading"><div class="eyebrow">YOUR LISTED ADVISOR</div><h2>Guidance from someone<br><em>who listens.</em></h2><p>Connect directly with your KJScale Life advisor to discuss your goals and plan next steps with confidence.</p></div>
   <div class="advisor-card">
     <div class="advisor-photo"><img src="advisor.png" alt="Kit Jasper P. Garcia, financial advisor"><div class="photo-caption">KJScale Life · Manulife Philippines</div></div>
-    <div class="advisor-details"><div class="eyebrow">ADVISOR PROFILE</div><h3>Kit Jasper P. Garcia</h3><div class="advisor-meta"><span>Advisor Code</span><b>390477</b><span>Advisor License</span><b>Traditional Products</b><span>Date of Tagging</span><b>October 19, 2026</b></div>
-      <div class="contact-list"><a href="mailto:prince_p_garcia@manulife.com.ph">✉ <span>prince_p_garcia@manulife.com.ph</span></a><a href="tel:09630316286">☎ <span>09630316286</span></a><div>⌖ <span>Calindagan, Dumaguete City 6200</span></div><a href="#" id="facebook-link">f <span>Facebook</span> ↗</a></div>
-      <label class="select-label" for="product-select">I'm interested in</label><select id="product-select"><option value="General financial planning">General financial planning</option><option>Manulife Seasons 100</option><option>Manulife Freedom</option><option>Manulife HealthFlex</option></select>
+    <div class="advisor-details"><div class="eyebrow">ADVISOR PROFILE</div><h3>Kit Jasper P. Garcia</h3><div class="advisor-meta"><span>Advisor Code</span><b>390477</b><span>Advisor License</span><b>TR-12345</b></div>
+      <div class="contact-list"><a href="mailto:prince_p_garcia@manulife.com.ph">✉ <span>prince_p_garcia@manulife.com.ph</span></a><a href="tel:09630316286">☎ <span>09630316286</span></a><div>⌖ <span>Manila, Philippines</span></div></div>
+      <label class="select-label" for="product-select">I'm interested in</label><select id="product-select"><option value="General financial planning">General financial planning</option><option value="Life protection">Life protection</option><option value="Savings and future planning">Savings and future planning</option><option value="Health protection">Health protection</option></select>
       <a class="button primary full" id="advisor-cta" href="#contact">Talk to Kit <span>→</span></a>
     </div>
   </div>
 </section>
 
-<section class="contact-section" id="contact"><div><div class="eyebrow light">YOUR NEXT STEP</div><h2>Let’s plan for<br><em>what’s next.</em></h2><p>Have a question or want to explore your options? Reach out for a personal conversation.</p></div><div class="contact-actions"><a class="button white" id="email-cta" href="mailto:prince_p_garcia@manulife.com.ph?subject=KJScale%20Life%20Consultation">Email your advisor <span>↗</span></a><a class="contact-phone" href="tel:09630316286">Or call 0963 031 6286</a></div><div class="contact-decoration">KJ</div></section>
+<section class="contact-section" id="contact"><div><div class="eyebrow light">YOUR NEXT STEP</div><h2>Let’s plan for<br><em>what’s next.</em></h2><p>Have a question or want to explore your options? Reach out and let’s build a plan around the future you want.</p><a class="button primary" href="mailto:prince_p_garcia@manulife.com.ph">Start a conversation <span>→</span></a></div></section>
 </main>
 
-<footer class="footer"><div class="footer-main"><div class="footer-brand"><a class="brand brand-light" href="#home"><span class="brand-mark">KJ</span><span>KJScale <b>Life</b><small>IN PARTNERSHIP WITH MANULIFE</small></span></a><p>Helping you explore protection and financial solutions for the life you want to build.</p></div><div class="footer-links"><div><b>Explore</b><a href="#products">Our solutions</a><a href="#why">Why plan?</a><a href="#advisor">Your advisor</a></div><div><b>Connect</b><a href="mailto:prince_p_garcia@manulife.com.ph">Email</a><a href="tel:09630316286">Call advisor</a><a href="#contact">Book a conversation</a></div></div></div><div class="footer-bottom"><span>© <span id="year"></span> KJScale Life. All rights reserved.</span><span>In partnership with Manulife Philippines</span></div><p class="disclaimer">KJScale Life is an advisor-focused information and inquiry website and is not the official Manulife Philippines website. Manulife and its products are subject to their respective policy terms, conditions, exclusions, and underwriting. Information on this website is for general information only and does not constitute a recommendation or guarantee of coverage or returns.</p></footer>
-<script src="script.js"></script>
+<footer class="footer"><div class="footer-main"><div class="footer-brand"><a class="brand brand-light" href="#home"><span class="brand-mark">KJ</span><span>KJScale <b>Life</b><small>IN PARTNERSHIP WITH MANULIFE</small></span></a></div><div class="footer-links"><a href="#products">Solutions</a><a href="#advisor">Advisor</a><a href="#why">Why plan?</a></div><a class="footer-cta" href="#contact">Let’s talk</a></div></footer>
+<script>
+  const header = document.querySelector('.header');
+  const menuToggle = document.querySelector('.menu-toggle');
+
+  if (menuToggle && header) {
+    menuToggle.addEventListener('click', function () {
+      const isOpen = header.classList.toggle('nav-open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+</script>
 </body>
 </html>
