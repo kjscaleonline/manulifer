@@ -125,6 +125,256 @@
       justify-content: center;
     }
 
+    .site-footer {
+      background: #0a4f45;
+      color: #edf6f3;
+      margin-top: 2rem;
+      overflow: hidden;
+    }
+
+    .footer-cta-section {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      min-height: 440px;
+      padding: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 4vw, 5rem);
+      background: #0a5e4d;
+      overflow: hidden;
+    }
+
+    .footer-cta-section::before {
+      content: "KJ";
+      position: absolute;
+      right: 4%;
+      top: 8%;
+      font-size: clamp(14rem, 21vw, 29rem);
+      font-weight: 800;
+      line-height: 0.75;
+      letter-spacing: -0.08em;
+      color: rgba(255, 255, 255, 0.08);
+      user-select: none;
+      pointer-events: none;
+      font-family: "Manrope", sans-serif;
+    }
+
+    .footer-cta-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 700;
+      margin-bottom: 1.55rem;
+    }
+
+    .eyebrow.light {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .footer-cta-copy h2 {
+      margin: 0;
+      font-size: clamp(3.1rem, 5vw, 6.2rem);
+      line-height: 0.96;
+      letter-spacing: -0.065em;
+      color: #f0f7f4;
+      font-weight: 700;
+    }
+
+    .footer-cta-copy h2 em {
+      font-style: normal;
+      color: #f5f1d1;
+      font-weight: 700;
+    }
+
+    .footer-cta-copy p {
+      margin-top: 1.8rem;
+      max-width: 620px;
+      font-size: clamp(1.05rem, 1.4vw, 1.5rem);
+      line-height: 1.5;
+      color: rgba(237, 246, 243, 0.9);
+    }
+
+    .footer-cta-panel {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1rem;
+      min-width: 300px;
+    }
+
+    .footer-cta-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.9rem 1.1rem;
+      min-width: 290px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 18px 30px rgba(6, 42, 35, 0.12);
+    }
+
+    .footer-email-link,
+    .footer-call-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: #0d3f3c;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .footer-email-link {
+      font-size: 1.1rem;
+      padding: 0.9rem 1.4rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .footer-email-link span,
+    .footer-call-link span {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .footer-call-link {
+      font-size: 0.98rem;
+      color: rgba(13, 63, 60, 0.85);
+      padding: 0 0.25rem 0.1rem;
+    }
+
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      padding: clamp(2rem, 3vw, 3rem) clamp(1.25rem, 4vw, 5rem) 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      max-width: 420px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: #edf6f3;
+    }
+
+    .footer-brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b705f;
+      color: #f9fdfc;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.05em;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .footer-brand-name {
+      font-size: clamp(1.5rem, 2vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      color: #edf6f3;
+    }
+
+    .footer-brand-name b {
+      font-weight: 800;
+    }
+
+    .footer-brand-text small {
+      margin-top: 0.2rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(237, 246, 243, 0.72);
+    }
+
+    .footer-brand-wrap p {
+      margin: 0;
+      color: rgba(237, 246, 243, 0.82);
+      font-size: 1.1rem;
+      line-height: 1.5;
+      max-width: 500px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: clamp(2rem, 4vw, 6rem);
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-left: auto;
+    }
+
+    .footer-column {
+      display: flex;
+      flex-direction: column;
+      min-width: 140px;
+    }
+
+    .footer-column h3 {
+      margin: 0 0 0.8rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f3f8f6;
+    }
+
+    .footer-column a {
+      display: block;
+      margin: 0.4rem 0;
+      color: rgba(237, 246, 243, 0.9);
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem clamp(1.25rem, 4vw, 5rem) 0.4rem;
+      color: rgba(237, 246, 243, 0.8);
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-disclaimer {
+      padding: 0.8rem clamp(1.25rem, 4vw, 5rem) 2.2rem;
+      color: rgba(237, 246, 243, 0.78);
+      font-size: 0.96rem;
+      line-height: 1.6;
+      max-width: 1200px;
+    }
+
     @media (max-width: 900px) {
       .header {
         flex-wrap: wrap;
@@ -160,6 +410,23 @@
         width: 100%;
         justify-content: center;
       }
+
+      .footer-cta-section,
+      .footer-main,
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-links {
+        justify-content: flex-start;
+        margin-left: 0;
+      }
+
+      .footer-cta-panel {
+        width: 100%;
+        align-items: flex-start;
+      }
     }
 
     @media (max-width: 520px) {
@@ -180,6 +447,23 @@
       .brand-text small {
         font-size: 0.45rem;
         letter-spacing: 0.08em;
+      }
+
+      .footer-cta-box {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .footer-email-link {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .footer-main,
+      .footer-bottom,
+      .footer-disclaimer {
+        padding-left: 1rem;
+        padding-right: 1rem;
       }
     }
   </style>
@@ -246,7 +530,59 @@
 <section class="contact-section" id="contact"><div><div class="eyebrow light">YOUR NEXT STEP</div><h2>Let’s plan for<br><em>what’s next.</em></h2><p>Have a question or want to explore your options? Reach out and let’s build a plan around the future you want.</p><a class="button primary" href="mailto:prince_p_garcia@manulife.com.ph">Start a conversation <span>→</span></a></div></section>
 </main>
 
-<footer class="footer"><div class="footer-main"><div class="footer-brand"><a class="brand brand-light" href="#home"><span class="brand-mark">KJ</span><span>KJScale <b>Life</b><small>IN PARTNERSHIP WITH MANULIFE</small></span></a></div><div class="footer-links"><a href="#products">Solutions</a><a href="#advisor">Advisor</a><a href="#why">Why plan?</a></div><a class="footer-cta" href="#contact">Let’s talk</a></div></footer>
+<footer class="site-footer">
+  <section class="footer-cta-section">
+    <div class="footer-cta-copy">
+      <div class="eyebrow light">YOUR NEXT STEP</div>
+      <h2>Let’s plan for<br><em>what’s next.</em></h2>
+      <p>Have a question or want to explore your options? Reach out for a personal conversation.</p>
+    </div>
+
+    <div class="footer-cta-panel">
+      <div class="footer-cta-box">
+        <a class="footer-email-link" href="mailto:prince_p_garcia@manulife.com.ph">Email your advisor <span>↗</span></a>
+        <a class="footer-call-link" href="tel:09630316286">Or call 0963 031 6286</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-main">
+    <div class="footer-brand-wrap">
+      <div class="footer-brand" aria-label="KJScale Life">
+        <span class="footer-brand-mark">KJ</span>
+        <span class="footer-brand-text">
+          <span class="footer-brand-name">KJScale <b>Life</b></span>
+          <small>IN PARTNERSHIP WITH MANULIFE</small>
+        </span>
+      </div>
+      <p>Helping you explore protection and financial solutions for the life you want to build.</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="#products">Our solutions</a>
+        <a href="#why">Why plan?</a>
+        <a href="#advisor">Your advisor</a>
+      </div>
+      <div class="footer-column">
+        <h3>Connect</h3>
+        <a href="mailto:prince_p_garcia@manulife.com.ph">Email</a>
+        <a href="tel:09630316286">Call advisor</a>
+        <a href="#contact">Book a conversation</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© KJScale Life. All rights reserved.</div>
+    <div>In partnership with Manulife Philippines</div>
+  </div>
+
+  <div class="footer-disclaimer">
+    KJScale Life is an advisor-focused information and inquiry website and is not the official Manulife Philippines website. Manulife and its products are subject to their respective policy terms, conditions, exclusions, and underwriting. Information on this website is for general information only and does not constitute a recommendation or guarantee of coverage or returns.
+  </div>
+</footer>
 <script>
   const header = document.querySelector('.header');
   const menuToggle = document.querySelector('.menu-toggle');
