@@ -1,1 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registered Manulife Agents | KJScale Life</title>
+    <link rel="icon" type="svg" href="../kjscalehead.svg" />
+    <meta
+      name="description"
+      content="Browse currently registered Manulife agents and apply to work with KJScale Life."
+    />
+    <meta name="theme-color" content="#0b3b2e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      .agent-hero {
+        padding: 72px 0 30px;
+      }
 
+      .agent-hero-inner {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 28px;
+        align-items: center;
+      }
+
+      .agent-copy h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        line-height: 1.02;
+        letter-spacing: -0.06em;
+        color: var(--forest-900);
+      }
+
+      .agent-copy p {
+        margin: 1rem 0 0;
+        font-size: 1.08rem;
+        line-height: 1.75;
+        color: var(--muted);
+        max-width: 620px;
+      }
+
+      .agent-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 1.5rem;
+      }
+
+      .agent-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0.7rem 0.9rem;
+        border-radius: 999px;
+        background: rgba(46, 139, 87, 0.08);
+        border: 1px solid rgba(17, 71, 59, 0.08);
+        color: var(--forest-700);
+        font-weight: 700;
+      }
+
+      .agent-badge::before {
+        content: "•";
+        color: var(--gold-500);
+        font-size: 1.4rem;
+        line-height: 1;
+      }
+
+      .agent-summary {
+        display: flex;
+        justify-content: center;
+      }
+
+      .summary-box {
+        width: min(100%, 340px);
+        background: linear-gradient(145deg, rgba(14, 61, 52, 0.96), rgba(46, 139, 87, 0.88));
+        color: var(--white);
+        border-radius: 28px;
+        padding: 2rem 1.5rem;
+        box-shadow: 0 24px 50px rgba(14, 61, 52, 0.18);
+      }
+
+      .summary-label {
+        display: block;
+        color: rgba(255, 255, 255, 0.74);
+        font-size: 0.74rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+
+      .summary-box strong {
+        display: block;
+        margin-top: 0.8rem;
+        font-size: clamp(2.4rem, 4vw, 3.3rem);
+        letter-spacing: -0.06em;
+      }
+
+      .summary-box p {
+        margin: 0.8rem 0 0;
+        color: rgba(255, 255, 255, 0.82);
+        line-height: 1.7;
+      }
+
+      .agent-listing {
+        padding: 20px 0 90px;
+      }
+
+      .listing-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .listing-head h2 {
+        margin: 0;
+        color: var(--forest-900);
+        font-size: clamp(1.8rem, 3vw, 2.7rem);
+        letter-spacing: -0.06em;
+      }
+
+      .listing-head span {
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .agent-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .agent-card {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 18px;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(17, 71, 59, 0.08);
+        border-radius: 24px;
+        padding: 1.4rem;
+        box-shadow: 0 16px 32px rgba(12, 37, 31, 0.05);
+      }
+
+      .agent-avatar {
+        width: 68px;
+        height: 68px;
+        display: grid;
+        place-items: center;
+        border-radius: 20px;
+        background: linear-gradient(135deg, rgba(46, 139, 87, 0.12), rgba(200, 163, 90, 0.24));
+        color: var(--forest-800);
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .agent-main {
+        min-width: 0;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        padding: 0.42rem 0.7rem;
+        background: rgba(46, 139, 87, 0.1);
+        color: var(--forest-700);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .status-pill::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--green-500);
+        box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.12);
+      }
+
+      .agent-main h3 {
+        margin: 0.8rem 0 0.35rem;
+        font-size: clamp(1.2rem, 2vw, 1.7rem);
+        letter-spacing: -0.04em;
+        color: var(--forest-900);
+      }
+
+      .agent-position {
+        margin: 0;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .agent-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        margin-top: 0.9rem;
+        color: var(--forest-700);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .agent-meta span {
+        padding: 0.45rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(17, 71, 59, 0.05);
+      }
+
+      .agent-actions {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .agent-apply {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+        color: var(--forest-900);
+        font-weight: 800;
+        padding: 0.9rem 1.2rem;
+        min-width: 130px;
+        box-shadow: 0 12px 26px rgba(200, 163, 90, 0.28);
+      }
+
+      .apply-plus {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(7, 45, 36, 0.12);
+        font-size: 1.4rem;
+        line-height: 1;
+      }
+
+      .agent-cta {
+        padding: 0 0 90px;
+      }
+
+      .agent-cta .container {
+        display: flex;
+        justify-content: center;
+      }
+
+      .cta-banner {
+        width: min(100%, 900px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        background: linear-gradient(135deg, rgba(14, 61, 52, 0.96), rgba(50, 137, 97, 0.9));
+        color: var(--white);
+        border-radius: 28px;
+        padding: 1.7rem 1.8rem;
+        box-shadow: 0 22px 50px rgba(14, 61, 52, 0.16);
+      }
+
+      .cta-banner h3 {
+        margin: 0;
+        font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+        letter-spacing: -0.05em;
+      }
+
+      .cta-banner p {
+        margin: 0.4rem 0 0;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.6;
+      }
+
+      @media (max-width: 980px) {
+        .agent-hero-inner,
+        .cta-banner {
+          grid-template-columns: 1fr;
+          display: grid;
+        }
+
+        .agent-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .agent-card {
+          grid-template-columns: auto 1fr;
+        }
+
+        .agent-actions {
+          grid-column: 1 / -1;
+          justify-content: flex-start;
+        }
+
+        .cta-banner {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .agent-hero {
+          padding-top: 56px;
+        }
+
+        .listing-head {
+          display: grid;
+          gap: 12px;
+          align-items: start;
+        }
+
+        .agent-card {
+          grid-template-columns: 1fr;
+          justify-items: start;
+        }
+
+        .agent-avatar {
+          width: 58px;
+          height: 58px;
+        }
+
+        .agent-apply {
+          width: 100%;
+        }
+
+        .cta-banner {
+          padding: 1.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <div class="container nav-wrap">
+          <a href="../index.html" class="brand" aria-label="KJScale Life home">
+            <span class="brand-mark">KJScale</span>
+            <span class="brand-sub">Life</span>
+            <span class="brand-partner">Manulife Philippines</span>
+          </a>
+
+          <button class="nav-cta" type="button" onclick="window.location.href='../booking/booking.html';">Book a consultation</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="agent-hero">
+          <div class="container agent-hero-inner">
+            <div class="agent-copy">
+              <p class="eyebrow">Registered advisors</p>
+              <h1>Currently registered Manulife agents</h1>
+              <p>
+                Meet active advisors who can help families plan for protection, savings, health,
+                and long-term financial security through Manulife Philippines offerings.
+              </p>
+              <div class="agent-badges" aria-label="Key advisor benefits">
+                <span class="agent-badge">Licensed guidance</span>
+                <span class="agent-badge">Needs-based planning</span>
+                <span class="agent-badge">Client-first support</span>
+              </div>
+            </div>
+
+            <div class="agent-summary">
+              <div class="summary-box">
+                <span class="summary-label">Active advisors</span>
+                <strong>03</strong>
+                <p>Currently listed and available to support new client inquiries.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="agent-listing">
+          <div class="container">
+            <div class="listing-head">
+              <h2>Available registered agents</h2>
+              <span>Updated for new applications</span>
+            </div>
+
+            <div class="agent-grid">
+              <article class="agent-card">
+                <div class="agent-avatar" aria-label="Agent initials">KJ</div>
+                <div class="agent-main">
+                  <span class="status-pill">Currently registered</span>
+                  <h3>Kit Jasper P. Garcia</h3>
+                  <p class="agent-position">Manulife Financial Advisor</p>
+                  <div class="agent-meta">
+                    <span>Code: 390477</span>
+                    <span>Traditional Products</span>
+                    <span>Tagging: Oct 19, 2026</span>
+                  </div>
+                </div>
+                <div class="agent-actions">
+                  <button class="agent-apply" type="button"><span class="apply-plus">+</span> Apply</button>
+                </div>
+              </article>
+
+              <article class="agent-card">
+                <div class="agent-avatar" aria-label="Agent initials">MP</div>
+                <div class="agent-main">
+                  <span class="status-pill">Currently registered</span>
+                  <h3>Maria Patricia S. Reyes</h3>
+                  <p class="agent-position">Senior Financial Advisor</p>
+                  <div class="agent-meta">
+                    <span>Code: 492881</span>
+                    <span>Protection & Savings</span>
+                    <span>Tagging: Nov 08, 2026</span>
+                  </div>
+                </div>
+                <div class="agent-actions">
+                  <button class="agent-apply" type="button"><span class="apply-plus">+</span> Apply</button>
+                </div>
+              </article>
+
+              <article class="agent-card">
+                <div class="agent-avatar" aria-label="Agent initials">AR</div>
+                <div class="agent-main">
+                  <span class="status-pill">Currently registered</span>
+                  <h3>Angela R. Torres</h3>
+                  <p class="agent-position">Life Insurance Consultant</p>
+                  <div class="agent-meta">
+                    <span>Code: 551204</span>
+                    <span>Health & Wealth</span>
+                    <span>Tagging: Nov 15, 2026</span>
+                  </div>
+                </div>
+                <div class="agent-actions">
+                  <button class="agent-apply" type="button"><span class="apply-plus">+</span> Apply</button>
+                </div>
+              </article>
+
+              <article class="agent-card">
+                <div class="agent-avatar" aria-label="Agent initials">DS</div>
+                <div class="agent-main">
+                  <span class="status-pill">Currently registered</span>
+                  <h3>Dennis S. Bautista</h3>
+                  <p class="agent-position">Retirement Planning Specialist</p>
+                  <div class="agent-meta">
+                    <span>Code: 618943</span>
+                    <span>Retirement Solutions</span>
+                    <span>Tagging: Nov 21, 2026</span>
+                  </div>
+                </div>
+                <div class="agent-actions">
+                  <button class="agent-apply" type="button"><span class="apply-plus">+</span> Apply</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="agent-cta">
+          <div class="container">
+            <div class="cta-banner">
+              <div>
+                <h3>Ready to begin your application?</h3>
+                <p>Connect with a licensed advisor and start planning the right protection for your goals.</p>
+              </div>
+              <button class="primary-btn" type="button" onclick="window.location.href='../booking/booking.html';">Apply now</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand-block">
+            <div class="brand footer-brand" aria-label="KJScale Life brand">
+              <span class="brand-mark">KJScale</span>
+              <span class="brand-sub">Life</span>
+              <span class="brand-partner">Manulife Philippines</span>
+            </div>
+            <p>
+              Premium financial guidance for family protection, retirement planning, and health readiness
+              through a trusted partnership with Manulife Philippines.
+            </p>
+          </div>
+
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="../index.html#solutions">Solutions</a></li>
+              <li><a href="../index.html#products">Products</a></li>
+              <li><a href="../index.html#profile">Advisor</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Products</h3>
+            <ul>
+              <li><a href="https://www.manulife.com.ph/en/individual/products/protection/seasons-100.html" target="_blank" rel="noreferrer">Seasons 100</a></li>
+              <li><a href="https://www.manulife.com.ph/en/individual/products/protection/freedom.html" target="_blank" rel="noreferrer">Freedom</a></li>
+              <li><a href="https://www.manulife.com.ph/en/individual/products/health/healthflex.html" target="_blank" rel="noreferrer">HealthFlex</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="tel:+639630316286">09630316286</a></li>
+              <li><a href="mailto:prince_p_garcia@manulife.com.ph">prince_p_garcia@manulife.com.ph</a></li>
+              <li>Calindagan, Dumaguete City 6200</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="container footer-bottom">
+          <p>© 2026 KJScale Life. Independent advisor listing in partnership with Manulife Philippines.</p>
+          <p>
+            Disclaimer: Terms, conditions, and eligibility are subject to the policy contract and advisor assessment.
+            This website is an independent advisor listing and is not an official Manulife website.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
