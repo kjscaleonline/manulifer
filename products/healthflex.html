@@ -1,1 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manulife HealthFlex | KJScale Life</title>
+    <link rel="icon" type="svg" href="../kjscalehead.svg" />
+    <meta
+      name="description"
+      content="Explore Manulife HealthFlex with KJScale Life. Learn about its benefits, coverage, and how it helps protect you from critical illnesses through a personalized advisory approach."
+    />
+    <meta name="theme-color" content="#0b3b2e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      .healthflex-body {
+        background: linear-gradient(180deg, #f5f3ee 0%, #eef5f2 100%);
+      }
 
+      .healthflex-page {
+        padding: 48px 0 96px;
+      }
+
+      .healthflex-hero {
+        margin-bottom: 28px;
+      }
+
+      .healthflex-hero .eyebrow {
+        margin-bottom: 0.8rem;
+      }
+
+      .healthflex-hero h1 {
+        font-size: clamp(2.8rem, 5vw, 4.5rem);
+        line-height: 1.03;
+        letter-spacing: -0.06em;
+        margin: 0;
+        color: var(--forest-900);
+      }
+
+      .healthflex-lead {
+        max-width: 760px;
+        margin: 1.2rem 0 0;
+        font-size: 1.08rem;
+        line-height: 1.75;
+        color: var(--muted);
+      }
+
+      .healthflex-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 2rem;
+      }
+
+      .healthflex-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 30px;
+        align-items: start;
+      }
+
+      .content-panel,
+      .info-panel,
+      .faq-panel {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(18, 71, 59, 0.08);
+        border-radius: 28px;
+        box-shadow: 0 18px 40px rgba(9, 30, 24, 0.06);
+      }
+
+      .info-panel {
+        padding: 24px;
+      }
+
+      .info-panel h3,
+      .content-panel h3,
+      .faq-panel h3 {
+        margin: 0 0 1rem;
+        color: var(--forest-900);
+        letter-spacing: -0.04em;
+      }
+
+      .info-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 14px;
+      }
+
+      .info-list li {
+        display: grid;
+        gap: 6px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: rgba(15, 60, 48, 0.04);
+      }
+
+      .info-list strong {
+        color: var(--forest-900);
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .info-list span {
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .video-shell,
+      .doc-shell {
+        margin-top: 30px;
+        overflow: hidden;
+        border-radius: 24px;
+        border: 1px solid rgba(18, 71, 59, 0.08);
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 18px 40px rgba(9, 30, 24, 0.06);
+      }
+
+      .video-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #0e1d18;
+      }
+
+      .video-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .doc-shell {
+        padding: 8px;
+      }
+
+      .doc-frame {
+        width: 100%;
+        min-height: 860px;
+        border: 0;
+        border-radius: 18px;
+        background: #fff;
+      }
+
+      .benefits-wrap {
+        margin-top: 30px;
+        padding-top: 10px;
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .benefit-card {
+        padding: 1.4rem 1.2rem;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(18, 71, 59, 0.08);
+      }
+
+      .benefit-card .icon {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(46, 139, 87, 0.12), rgba(200, 163, 90, 0.18));
+        color: var(--forest-800);
+        font-size: 1.4rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .benefit-card h4 {
+        margin: 0 0 0.5rem;
+        font-size: 1.15rem;
+        letter-spacing: -0.04em;
+        color: var(--forest-900);
+      }
+
+      .benefit-card p {
+        margin: 0;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .faq-panel {
+        margin-top: 34px;
+        padding: 2rem;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 1.5rem;
+      }
+
+      .faq-item {
+        border: 1px solid rgba(18, 71, 59, 0.08);
+        border-radius: 18px;
+        background: rgba(245, 247, 244, 0.8);
+        overflow: hidden;
+      }
+
+      .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 1.1rem 1.2rem;
+        font-weight: 700;
+        color: var(--forest-900);
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item p {
+        margin: 0;
+        padding: 0 1.2rem 1.15rem;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .faq-item[open] summary {
+        border-bottom: 1px solid rgba(18, 71, 59, 0.08);
+      }
+
+      @media (max-width: 980px) {
+        .healthflex-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .benefits-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .healthflex-page {
+          padding-top: 32px;
+        }
+
+        .healthflex-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+          width: 100%;
+          justify-content: center;
+        }
+
+        .benefits-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .faq-panel,
+        .info-panel {
+          padding: 1.2rem;
+        }
+
+        .doc-frame {
+          min-height: 680px;
+        }
+      }
+    </style>
+  </head>
+  <body class="healthflex-body">
+    <div class="site-shell">
+      <header class="topbar">
+        <div class="container nav-wrap">
+          <a href="../index.html" class="brand" aria-label="KJScale Life home">
+            <span class="brand-mark">KJScale</span>
+            <span class="brand-sub">Life</span>
+            <span class="brand-partner">Manulife Philippines</span>
+          </a>
+
+          <button class="nav-cta" type="button" onclick="window.location.href='../booking/booking.html';">Book a consultation</button>
+        </div>
+      </header>
+
+      <main class="healthflex-page">
+        <div class="container">
+          <section class="healthflex-hero">
+            <p class="eyebrow">Manulife HealthFlex</p>
+            <h1>Health coverage that protects more of life’s important moments.</h1>
+            <p class="healthflex-lead">
+              Manulife HealthFlex is designed to help you prepare for life’s unexpected health challenges with
+              critical illness protection and flexible coverage that supports your peace of mind today and for the road ahead.
+            </p>
+
+            <div class="healthflex-actions">
+              <button class="primary-btn" type="button" data-open-modal>Request a quote</button>
+              <a class="secondary-btn" href="../booking/booking.html">Book a consultation</a>
+            </div>
+          </section>
+
+          <section class="healthflex-grid" aria-label="HealthFlex overview">
+            <div class="content-panel" style="padding: 24px;">
+              <h3>Learn more about the plan</h3>
+              <p class="healthflex-lead" style="margin-top: 0; max-width: 100%;">
+                HealthFlex gives you flexibility and support for serious medical situations, helping you focus on recovery instead of worrying about the financial impact of your diagnosis.
+              </p>
+
+              <div class="video-shell">
+                <div class="video-frame">
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/5W_pCdBhUDM?si=sIhUO0J34O8ZflrX&amp;controls=0"
+                    title="YouTube video player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+              </div>
+
+              <div class="benefits-wrap">
+                <p class="eyebrow dark" style="margin-bottom: 0.25rem;">Why people consider HealthFlex</p>
+                <div class="benefits-grid">
+                  <article class="benefit-card">
+                    <div class="icon">🛡️</div>
+                    <h4>Critical illness cover</h4>
+                    <p>Provides cash support in the event of covered critical illnesses to help with treatment and day-to-day financial needs.</p>
+                  </article>
+                  <article class="benefit-card">
+                    <div class="icon">💸</div>
+                    <h4>Flexible protection</h4>
+                    <p>Helps you adapt your coverage according to your current priorities, family needs, and long-term health goals.</p>
+                  </article>
+                  <article class="benefit-card">
+                    <div class="icon">📈</div>
+                    <h4>Long-term confidence</h4>
+                    <p>Designed for peace of mind by preparing for medical uncertainties with a plan that supports future needs.</p>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <aside class="info-panel">
+              <h3>Plan highlights</h3>
+              <ul class="info-list">
+                <li>
+                  <strong>Coverage focus</strong>
+                  <span>Critical illness protection for serious conditions and medical events.</span>
+                </li>
+                <li>
+                  <strong>Benefit design</strong>
+                  <span>Structured to support financial resilience during treatment, recovery, and future planning.</span>
+                </li>
+                <li>
+                  <strong>Coverage age</strong>
+                  <span>Tailored to help protect individuals as they move through different life stages.</span>
+                </li>
+                <li>
+                  <strong>Ideal for</strong>
+                  <span>Families, professionals, and anyone seeking a stronger financial shield against health risks.</span>
+                </li>
+              </ul>
+            </aside>
+          </section>
+
+          <section class="doc-section" aria-labelledby="document-heading">
+            <div class="content-panel" style="padding: 24px; margin-top: 30px;">
+              <h3 id="document-heading">Product information & details</h3>
+              <div class="doc-shell">
+                <iframe
+                  class="doc-frame"
+                  src="https://docs.google.com/document/d/e/2PACX-1vQyaQkqVGQMHIR1lUqYPf4LoEZbH4RSay-qXQFIdJjBVTvZDd9Nj0C9SwJw47P_t_l03gaoMdi3Bcj-/pub?embedded=true"
+                  title="Manulife HealthFlex document overview"
+                ></iframe>
+              </div>
+            </div>
+          </section>
+
+          <section class="faq-panel" aria-labelledby="faq-heading">
+            <p class="eyebrow dark">Frequently asked questions</p>
+            <h3 id="faq-heading">Common questions about HealthFlex</h3>
+
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>What is Manulife HealthFlex?</summary>
+                <p>
+                  Manulife HealthFlex is a critical illness protection plan designed to provide financial support when life-changing medical conditions occur, helping you manage treatment and recovery expenses more confidently.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>Who may benefit from this plan?</summary>
+                <p>
+                  It is suitable for individuals and families who want extra protection against unexpected health events and who value financial peace of mind during difficult medical situations.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>How does it help during a serious illness?</summary>
+                <p>
+                  A HealthFlex plan may provide a lump-sum or cash benefit depending on the covered condition, helping you address medical bills, household needs, and other financial commitments while focused on recovery.
+                </p>
+              </details>
+
+              <details class="faq-item">
+                <summary>Can I get personalized guidance before choosing a plan?</summary>
+                <p>
+                  Yes. KJScale Life can help you review your insurance needs, compare options, and recommend the right protection based on your goals, family situation, and health priorities.
+                </p>
+              </details>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand-block">
+            <div class="brand footer-brand" aria-label="KJScale Life brand">
+              <span class="brand-mark">KJScale</span>
+              <span class="brand-sub">Life</span>
+              <span class="brand-partner">Manulife Philippines</span>
+            </div>
+            <p>
+              Premium financial guidance for family protection, retirement planning, and health readiness
+              through a trusted partnership with Manulife Philippines.
+            </p>
+          </div>
+
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="../index.html#solutions">Solutions</a></li>
+              <li><a href="../index.html#products">Products</a></li>
+              <li><a href="../index.html#profile">Advisor</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Products</h3>
+            <ul>
+              <li><a href="https://www.manulife.com.ph/en/individual/products/protection/seasons-100.html" target="_blank" rel="noreferrer">Seasons 100</a></li>
+              <li><a href="https://www.manulife.com.ph/en/individual/products/protection/freedom.html" target="_blank" rel="noreferrer">Freedom</a></li>
+              <li><a href="https://www.manulife.com.ph/en/individual/products/health/healthflex.html" target="_blank" rel="noreferrer">HealthFlex</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="tel:+639630316286">09630316286</a></li>
+              <li><a href="mailto:prince_p_garcia@manulife.com.ph">prince_p_garcia@manulife.com.ph</a></li>
+              <li>Calindagan, Dumaguete City 6200</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="container footer-bottom">
+          <p>© 2026 KJScale Life. Independent advisor listing in partnership with Manulife Philippines.</p>
+          <p>
+            Disclaimer: Terms, conditions, and eligibility are subject to the policy contract and advisor assessment.
+            This website is an independent advisor listing and is not an official Manulife website.
+          </p>
+        </div>
+      </footer>
+    </div>
+
+    <div class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-title">
+        <button class="modal-close" type="button" aria-label="Close inquiry form">×</button>
+        <div class="modal-header">
+          <p class="eyebrow dark">Request details</p>
+          <h3 id="inquiry-title">Send an inquiry</h3>
+        </div>
+
+        <form class="inquiry-form" id="inquiry-form">
+          <div class="field-row">
+            <label>
+              Full name
+              <input type="text" name="name" placeholder="Your full name" required />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label>
+              Phone
+              <input type="tel" name="phone" placeholder="09XXXXXXXXX" required />
+            </label>
+            <label>
+              Product interest
+              <select name="product">
+                <option value="HealthFlex" selected>HealthFlex</option>
+                <option value="Seasons 100">Seasons 100</option>
+                <option value="Freedom">Freedom</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Message
+            <textarea name="message" rows="4" placeholder="Tell us what you would like to plan for."></textarea>
+          </label>
+
+          <button class="primary-btn submit-btn" type="submit">Submit inquiry</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="../script.js"></script>
+  </body>
+</html>
