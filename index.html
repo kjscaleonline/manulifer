@@ -20,9 +20,7 @@
 
       * { box-sizing: border-box; }
 
-      html {
-        scroll-behavior: smooth;
-      }
+      html { scroll-behavior: smooth; }
 
       body {
         margin: 0;
@@ -31,14 +29,8 @@
         background: linear-gradient(180deg, #edf5ff 0%, #ffffff 18%, #f8f6f2 100%);
       }
 
-      img {
-        max-width: 100%;
-        display: block;
-      }
-
-      a {
-        text-decoration: none;
-      }
+      img { max-width: 100%; display: block; }
+      a { text-decoration: none; }
 
       .container {
         width: min(1180px, calc(100% - 32px));
@@ -104,9 +96,7 @@
         font-weight: 600;
       }
 
-      .nav a:hover {
-        color: var(--manulife-blue);
-      }
+      .nav a:hover { color: var(--manulife-blue); }
 
       .nav-cta {
         background: linear-gradient(135deg, var(--manulife-blue), #1d5ad8);
@@ -116,9 +106,7 @@
         box-shadow: 0 12px 24px rgba(11, 61, 145, 0.2);
       }
 
-      .hero {
-        padding: 42px 0 26px;
-      }
+      .hero { padding: 42px 0 26px; }
 
       .hero-inner {
         display: grid;
@@ -150,9 +138,7 @@
         color: var(--manulife-navy);
       }
 
-      .hero h1 .accent {
-        color: var(--manulife-blue);
-      }
+      .hero h1 .accent { color: var(--manulife-blue); }
 
       .hero p {
         max-width: 600px;
@@ -198,9 +184,7 @@
         flex-wrap: wrap;
       }
 
-      .metric {
-        min-width: 150px;
-      }
+      .metric { min-width: 150px; }
 
       .metric strong {
         display: block;
@@ -266,9 +250,7 @@
         font-size: 0.82rem;
       }
 
-      .banner {
-        padding: 12px 0 0;
-      }
+      .banner { padding: 12px 0 0; }
 
       .banner img {
         width: 100%;
@@ -277,9 +259,7 @@
         box-shadow: 0 16px 30px rgba(17, 35, 52, 0.08);
       }
 
-      .section {
-        padding: 76px 0;
-      }
+      .section { padding: 76px 0; }
 
       .section-header {
         display: flex;
@@ -305,52 +285,8 @@
 
       .advisor-layout {
         display: grid;
-        grid-template-columns: 0.95fr 1.05fr;
+        grid-template-columns: 1fr;
         gap: 28px;
-      }
-
-      .advisor-list {
-        display: grid;
-        gap: 16px;
-      }
-
-      .advisor-card {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 18px;
-        background: rgba(255,255,255,0.8);
-        border: 1px solid var(--line);
-        border-radius: 22px;
-        cursor: pointer;
-        transition: 0.2s ease;
-      }
-
-      .advisor-card.active,
-      .advisor-card:hover {
-        border-color: rgba(11, 61, 145, 0.2);
-        box-shadow: 0 12px 22px rgba(11, 61, 145, 0.08);
-        transform: translateY(-2px);
-      }
-
-      .advisor-card img {
-        width: 72px;
-        height: 72px;
-        border-radius: 18px;
-        object-fit: cover;
-        border: 2px solid rgba(11, 61, 145, 0.08);
-      }
-
-      .advisor-card h3 {
-        margin: 0;
-        font-size: 1.08rem;
-        color: var(--manulife-navy);
-      }
-
-      .advisor-card small {
-        display: block;
-        color: var(--muted);
-        margin-top: 4px;
       }
 
       .advisor-profile {
@@ -382,9 +318,7 @@
         border-radius: 999px;
       }
 
-      .profile-body {
-        padding: 26px 30px 30px;
-      }
+      .profile-body { padding: 26px 30px 30px; }
 
       .profile-content {
         display: grid;
@@ -415,14 +349,9 @@
         border-bottom: 1px solid var(--line);
       }
 
-      .meta-row:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-      }
+      .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
 
-      .meta-row span {
-        color: var(--muted);
-      }
+      .meta-row span { color: var(--muted); }
 
       .meta-row strong {
         font-size: 0.95rem;
@@ -457,9 +386,7 @@
         line-height: 1.5;
       }
 
-      .products {
-        padding-top: 10px;
-      }
+      .products { padding-top: 10px; }
 
       .product-grid {
         display: grid;
@@ -537,7 +464,6 @@
 
       @media (max-width: 980px) {
         .hero-inner,
-        .advisor-layout,
         .product-grid,
         .contact-grid {
           grid-template-columns: 1fr;
@@ -548,13 +474,8 @@
           display: block;
         }
 
-        .section-header {
-          margin-bottom: 24px;
-        }
-
-        .cta-panel {
-          text-align: center;
-        }
+        .section-header { margin-bottom: 24px; }
+        .cta-panel { text-align: center; }
       }
 
       @media (max-width: 760px) {
@@ -563,13 +484,8 @@
           padding: 18px 0;
         }
 
-        .nav {
-          justify-content: center;
-        }
-
-        .hero {
-          padding-top: 26px;
-        }
+        .nav { justify-content: center; }
+        .hero { padding-top: 26px; }
 
         .profile-content {
           grid-template-columns: 1fr;
@@ -584,9 +500,7 @@
           align-items: stretch;
         }
 
-        .btn {
-          width: 100%;
-        }
+        .btn { width: 100%; }
       }
     </style>
   </head>
@@ -668,41 +582,15 @@
           <div class="section-header">
             <div>
               <div class="eyebrow">Start with a person</div>
-              <h2>Available advisors</h2>
+              <h2>Available advisor</h2>
             </div>
             <p>
-              Our advisors help you choose the right solutions, simplify complex decisions,
+              Our advisor helps you choose the right solutions, simplify complex decisions,
               and guide you every step of the way toward your goals.
             </p>
           </div>
 
           <div class="advisor-layout">
-            <div class="advisor-list" aria-label="Available advisor list">
-              <article class="advisor-card active" tabindex="0">
-                <img src="profile_prince.jpg" alt="Kit Jasper P. Garcia" />
-                <div>
-                  <h3>Kit Jasper P. Garcia</h3>
-                  <small>Traditional Products • Advisor Code 390477</small>
-                </div>
-              </article>
-
-              <article class="advisor-card" tabindex="0">
-                <img src="profile_prince2.png" alt="Mia Santos" />
-                <div>
-                  <h3>Mia Santos</h3>
-                  <small>Wealth &amp; Protection • Advisor Code 385120</small>
-                </div>
-              </article>
-
-              <article class="advisor-card" tabindex="0">
-                <img src="model.webp" alt="Abe Laza" />
-                <div>
-                  <h3>Abe Laza</h3>
-                  <small>Retirement Planning • Advisor Code 390904</small>
-                </div>
-              </article>
-            </div>
-
             <aside class="advisor-profile" aria-label="Advisor profile card">
               <div class="profile-header">
                 <span>Advisor profile</span>
