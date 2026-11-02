@@ -3,230 +3,1059 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Manulife HealthFlex | KJScale Life</title>
+    <title>Manulife Freedom | KJScale Life</title>
     <link rel="icon" type="svg" href="../kjscalehead.svg" />
-    <meta name="description" content="Explore Manulife HealthFlex with KJScale Life. Learn about its benefits, coverage, and how it helps protect you from critical illnesses through a personalized advisory approach." />
+    <meta
+      name="description"
+      content="Learn more about Manulife Freedom with a responsive product overview, video, Google document, and frequently asked questions."
+    />
     <meta name="theme-color" content="#0b3b2e" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      .healthflex-body { background: linear-gradient(180deg, #f5f3ee 0%, #eef5f2 100%); }
-      .healthflex-page { padding: 48px 0 96px; }
-      .healthflex-hero { margin-bottom: 28px; }
-      .healthflex-hero .eyebrow { margin-bottom: 0.8rem; }
-      .healthflex-hero h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1.03; letter-spacing: -0.06em; margin: 0; color: var(--forest-900); }
-      .healthflex-lead { max-width: 760px; margin: 1.2rem 0 0; font-size: 1.08rem; line-height: 1.75; color: var(--muted); }
-      .healthflex-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 2rem; }
-      .healthflex-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 30px; align-items: start; }
-      .content-panel, .info-panel, .faq-panel { background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(18, 71, 59, 0.08); border-radius: 28px; box-shadow: 0 18px 40px rgba(9, 30, 24, 0.06); }
-      .info-panel { padding: 24px; }
-      .info-panel h3, .content-panel h3, .faq-panel h3 { margin: 0 0 1rem; color: var(--forest-900); letter-spacing: -0.04em; }
-      .info-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
-      .info-list li { display: grid; gap: 6px; padding: 14px 16px; border-radius: 16px; background: rgba(15, 60, 48, 0.04); }
-      .info-list strong { color: var(--forest-900); font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; }
-      .info-list span { color: var(--muted); line-height: 1.65; }
-      .video-shell, .doc-shell { margin-top: 30px; overflow: hidden; border-radius: 24px; border: 1px solid rgba(18, 71, 59, 0.08); background: rgba(255, 255, 255, 0.72); box-shadow: 0 18px 40px rgba(9, 30, 24, 0.06); }
-      .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0e1d18; }
-      .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-      .doc-shell { padding: 8px; }
-      .doc-frame { width: 100%; min-height: 860px; border: 0; border-radius: 18px; background: #fff; }
-      .benefits-wrap { margin-top: 30px; padding-top: 10px; }
-      .benefits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-      .benefit-card { padding: 1.4rem 1.2rem; border-radius: 20px; background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(18, 71, 59, 0.08); }
-      .benefit-card .icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, rgba(46, 139, 87, 0.12), rgba(200, 163, 90, 0.18)); color: var(--forest-800); font-size: 1.4rem; margin-bottom: 0.8rem; }
-      .benefit-card h4 { margin: 0 0 0.5rem; font-size: 1.15rem; letter-spacing: -0.04em; color: var(--forest-900); }
-      .benefit-card p { margin: 0; line-height: 1.7; color: var(--muted); }
-      .faq-panel { margin-top: 34px; padding: 2rem; }
-      .faq-list { display: grid; gap: 12px; margin-top: 1.5rem; }
-      .faq-item { border: 1px solid rgba(18, 71, 59, 0.08); border-radius: 18px; background: rgba(245, 247, 244, 0.8); overflow: hidden; }
-      .faq-item summary { list-style: none; cursor: pointer; padding: 1.1rem 1.2rem; font-weight: 700; color: var(--forest-900); }
-      .faq-item summary::-webkit-details-marker { display: none; }
-      .faq-item p { margin: 0; padding: 0 1.2rem 1.15rem; color: var(--muted); line-height: 1.75; }
-      .faq-item[open] summary { border-bottom: 1px solid rgba(18, 71, 59, 0.08); }
-      @media (max-width: 980px) { .healthflex-grid { grid-template-columns: 1fr; } .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-      @media (max-width: 720px) { .healthflex-page { padding-top: 32px; } .healthflex-actions { flex-direction: column; align-items: stretch; } .primary-btn, .secondary-btn { width: 100%; justify-content: center; } .benefits-grid { grid-template-columns: 1fr; } .faq-panel, .info-panel { padding: 1.2rem; } .doc-frame { min-height: 680px; } }
+      :root {
+        --forest-900: #072d24;
+        --forest-800: #0d3a2f;
+        --forest-700: #12473b;
+        --forest-600: #1d5f4d;
+        --green-500: #2e8b57;
+        --green-400: #53b97c;
+        --green-300: #bfe9cf;
+        --gold-500: #c8a35a;
+        --gold-400: #d9ba7b;
+        --gold-200: #f0e3c3;
+        --cream: #f5f4ef;
+        --white: #ffffff;
+        --text: #17372d;
+        --muted: #59766b;
+        --shadow: 0 20px 45px rgba(12, 37, 31, 0.14);
+        --radius-lg: 28px;
+        --radius-md: 20px;
+        --radius-sm: 14px;
+        --container: 1180px;
+      }
 
-      .homepage-brand {
-        display: inline-flex;
-        align-items: center;
-        flex-direction: row;
-        gap: 12px;
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(180deg, #f4f1ea 0%, #edf4f0 100%);
+        color: var(--text);
+      }
+
+      a {
+        color: inherit;
         text-decoration: none;
       }
-      .homepage-brand-logo { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; display: block; }
-      .homepage-brand-wordmark { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
-      .homepage-brand-kj { font-size: 24px; font-weight: 800; color: #004c3f; }
-      .homepage-brand-life { font-size: 24px; font-weight: 500; color: #00a758; }
-      .homepage-brand-partner { display: block; flex-basis: 100%; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #555; margin-top: -2px; }
 
-      .footer-brand { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; max-width: 100%; margin-bottom: 20px; }
-      .footer-logo { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
-      .footer-brand-text { display: flex; color: #00BEB7; flex-direction: column; gap: 5px; min-width: 0; }
-      .footer-brand-name { font-size: 25px; font-weight: 800; line-height: 1.15; color: #949D9F; letter-spacing: -0.5px; }
-      .footer-brand-name span { color: #00a758; }
-      .footer-brand-partner { font-size: 9px; font-weight: 700; letter-spacing: 1px; color: #555; line-height: 1.4; }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .site-shell {
+        min-height: 100vh;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(245, 244, 239, 0.82);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(14, 54, 46, 0.08);
+      }
+
+      .nav-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 82px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .brand-mark,
+      .brand-sub {
+        font-size: clamp(1.35rem, 2vw, 1.8rem);
+        line-height: 1;
+      }
+
+      .brand-mark {
+        color: var(--forest-800);
+      }
+
+      .brand-sub {
+        color: var(--gold-500);
+      }
+
+      .brand-partner {
+        display: inline-block;
+        margin-left: 6px;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .nav-cta,
+      .primary-btn,
+      .secondary-btn {
+        border: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      .nav-cta,
+      .primary-btn {
+        background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+        color: var(--forest-900);
+        font-weight: 800;
+        padding: 0.9rem 1.4rem;
+        border-radius: 999px;
+        box-shadow: 0 12px 28px rgba(200, 163, 90, 0.35);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .secondary-btn {
+        background: rgba(255, 255, 255, 0.5);
+        color: var(--forest-800);
+        border: 1px solid rgba(18, 71, 59, 0.12);
+        font-weight: 700;
+        padding: 0.9rem 1.4rem;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-cta:hover,
+      .primary-btn:hover,
+      .secondary-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .product-hero {
+        padding: 64px 0 28px;
+      }
+
+      .page-hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 36px;
+        align-items: center;
+        background: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.18) 100%);
+        border: 1px solid rgba(18, 71, 59, 0.08);
+        border-radius: 32px;
+        padding: clamp(24px, 4vw, 48px);
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        margin: 0 0 1rem;
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--gold-500);
+      }
+
+      .eyebrow.dark {
+        color: var(--forest-700);
+      }
+
+      .page-hero h1,
+      .section-heading h2 {
+        margin: 0;
+        letter-spacing: -0.06em;
+        line-height: 1.02;
+        color: var(--forest-900);
+      }
+
+      .page-hero h1 {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+      }
+
+      .hero-text {
+        margin: 1.2rem 0 0;
+        max-width: 620px;
+        font-size: 1.06rem;
+        line-height: 1.7;
+        color: var(--muted);
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 2rem;
+      }
+
+      .trust-points {
+        list-style: none;
+        padding: 0;
+        margin: 2rem 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 24px;
+        color: var(--forest-700);
+        font-weight: 600;
+      }
+
+      .trust-points li {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .trust-points li::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--green-500), var(--gold-500));
+        box-shadow: 0 0 0 6px rgba(82, 168, 108, 0.16);
+      }
+
+      .hero-panel {
+        position: relative;
+        padding: 22px;
+        border-radius: 28px;
+        background: linear-gradient(140deg, rgba(13, 58, 47, 0.96), rgba(46, 139, 87, 0.9));
+        box-shadow: 0 28px 60px rgba(8, 29, 25, 0.23);
+        overflow: hidden;
+      }
+
+      .hero-panel::before {
+        content: "";
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        right: -45px;
+        top: -45px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        filter: blur(6px);
+      }
+
+      .hero-panel-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 16px;
+      }
+
+      .product-badge {
+        display: inline-flex;
+        width: fit-content;
+        padding: 0.55rem 0.85rem;
+        border-radius: 999px;
+        background: rgba(220, 188, 122, 0.16);
+        border: 1px solid rgba(224, 187, 108, 0.36);
+        color: var(--gold-200);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-weight: 800;
+      }
+
+      .panel-list {
+        display: grid;
+        gap: 14px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+
+      .panel-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 16px;
+        padding: 0.9rem 1rem;
+        color: rgba(255,255,255,0.82);
+        font-weight: 600;
+      }
+
+      .panel-list strong {
+        color: var(--white);
+        font-size: 1.4rem;
+        letter-spacing: -0.05em;
+      }
+
+      .panel-list span {
+        font-size: 0.8rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.7);
+      }
+
+      .content-sections {
+        padding: 18px 0 80px;
+      }
+
+      .media-stack {
+        display: grid;
+        gap: 34px;
+      }
+
+      .media-card,
+      .faq-card {
+        background: rgba(255,255,255,0.68);
+        border: 1px solid rgba(18, 71, 59, 0.08);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: clamp(22px, 3vw, 34px);
+      }
+
+      .section-heading {
+        margin-bottom: 24px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+      }
+
+      .video-wrap {
+        position: relative;
+        width: 100%;
+        padding-top: 56.25%;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #dfeae4;
+        border: 1px solid rgba(18, 71, 59, 0.08);
+      }
+
+      .video-wrap iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .doc-shell {
+        width: 100%;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(18, 71, 59, 0.08);
+        box-shadow: 0 18px 28px rgba(12, 37, 31, 0.08);
+        background: #ffffff;
+      }
+
+      .doc-shell iframe {
+        display: block;
+        width: 100%;
+        height: min(80vh, 980px);
+        min-height: 620px;
+        border: 0;
+        background: #ffffff;
+      }
+
+      .faq-wrap {
+        padding-top: 0;
+      }
+
+      .faq-card {
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 0;
+      }
+
+      .faq-item {
+        border-bottom: 1px solid rgba(18, 71, 59, 0.08);
+      }
+
+      .faq-item:last-child {
+        border-bottom: none;
+      }
+
+      .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 1.3rem 1.5rem;
+        font-size: 1.08rem;
+        font-weight: 700;
+        color: var(--forest-900);
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary::after {
+        content: "+";
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        color: var(--forest-800);
+        background: rgba(18, 71, 59, 0.06);
+        font-size: 1.3rem;
+        line-height: 1;
+        transition: transform 0.2s ease;
+      }
+
+      .faq-item[open] summary::after {
+        content: "−";
+      }
+
+      .faq-answer {
+        padding: 0 1.5rem 1.35rem;
+        color: var(--muted);
+        line-height: 1.75;
+        font-size: 1rem;
+      }
+
+      .site-footer {
+        padding: 0 0 36px;
+        background: rgba(9, 30, 24, 0.98);
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.8fr 0.8fr 1fr;
+        gap: 28px;
+        padding: 70px 0 40px;
+      }
+
+      .footer-brand {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 1rem;
+        color: var(--white);
+      }
+
+      .footer-brand .brand-mark,
+      .footer-brand .brand-sub,
+      .footer-brand .brand-partner {
+        color: var(--white);
+      }
+
+      .footer-brand-block p {
+        margin: 0;
+        line-height: 1.7;
+        max-width: 420px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      .site-footer h3 {
+        margin: 0 0 1rem;
+        font-size: 1.05rem;
+        color: var(--white);
+      }
+
+      .site-footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .site-footer a {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .footer-bottom {
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: grid;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.66);
+      }
+
+      .footer-bottom p {
+        margin: 0;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 980px) {
+        .nav-wrap {
+          min-height: 72px;
+        }
+
+        .page-hero,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .page-hero {
+          padding: 24px 20px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .brand-partner {
+          display: none;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .primary-btn,
+        .secondary-btn,
+        .nav-cta {
+          width: 100%;
+        }
+
+        .faq-item summary {
+          font-size: 1rem;
+          padding: 1.1rem 1rem;
+        }
+
+        .faq-answer {
+          padding: 0 1rem 1.2rem;
+        }
+      }
+
+          <!-- CSS header -->
+    .homepage-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .homepage-brand-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .homepage-brand-wordmark {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .homepage-brand-kj {
+      font-size: 24px;
+      font-weight: 800;
+      color: #004c3f;
+    }
+
+    .homepage-brand-life {
+      font-size: 24px;
+      font-weight: 500;
+      color: #00a758;
+    }
+
+    .homepage-brand-partner {
+      display: block;
+      flex-basis: 100%;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #555;
+      margin-top: -2px;
+    }
+    <!-- footer css -->
+    
+
+/* =========================
+   FOOTER BRAND LOGO
+========================= */
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-brand-text {
+  display: flex;
+  color: #00BEB7;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.footer-brand-name {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #949D9F;
+  letter-spacing: -0.5px;
+}
+
+.footer-brand-name span {
+  color: #00a758;
+}
+
+.footer-brand-partner {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* =========================
+   FOOTER LAYOUT
+========================= */
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 0.8fr 1.2fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.footer-brand-block p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #666;
+  max-width: 360px;
+}
+
+.footer-column {
+  min-width: 0;
+}
+
+.footer-column h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column li {
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: #949D9F;
+}
+
+/* =========================
+   FOOTER BOTTOM
+========================= */
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.footer-bottom p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #777;
+}
+
+.footer-disclaimer {
+  max-width: 900px;
+  margin-top: 10px;
+}
+
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+  }
+
+  .footer-brand-block {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand-block p {
+    max-width: 600px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-brand-block {
+    grid-column: auto;
+  }
+
+  .footer-brand {
+    gap: 10px;
+  }
+
+  .footer-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .footer-brand-name {
+    font-size: 22px;
+  }
+
+  .footer-brand-partner {
+    font-size: 8px;
+    color: #949D9F;
+    letter-spacing: 0.7px;
+  }
+
+  .footer-brand-block p {
+    font-size: 13px;
+  }
+
+  .footer-column h3 {
+    margin-bottom: 12px;
+  }
+
+  .footer-bottom {
+    margin-top: 30px;
+    padding-top: 20px;
+  }
+
+  .footer-bottom p {
+    font-size: 11px;
+  }
+}
+
     </style>
   </head>
-  <body class="healthflex-body">
+  <body>
   <div class="site-shell">
-    <header class="topbar">
-      <div class="container nav-wrap">
-        <a href="#top" class="homepage-brand" aria-label="KJScale Life home">
-          <img src="../kjscalehead.svg" alt="KJScale Life Logo" class="homepage-brand-logo" />
-          <span class="homepage-brand-wordmark">
-            <span class="homepage-brand-kj">KJScale</span>
-            <span class="homepage-brand-life">Life</span>
-            <span class="homepage-brand-partner">Manulife Philippines</span>
+   <header class="topbar">
+    <div class="container nav-wrap">
+      <a href="#top" class="homepage-brand" aria-label="KJScale Life home">
+
+        <!-- Logo beside text -->
+        <img
+          src="kjscalehead.svg"
+          alt="KJScale Life Logo"
+          class="homepage-brand-logo"
+        >
+
+        <!-- Brand text -->
+        <span class="homepage-brand-wordmark">
+          <span class="homepage-brand-kj">KJScale</span>
+          <span class="homepage-brand-life">Life</span>
+
+          <span class="homepage-brand-partner">
+            Manulife Philippines
           </span>
+        </span>
+
         </a>
-        <button class="nav-cta" type="button" onclick="window.location.href='../booking/booking.html';">Book a consultation</button>
-      </div>
-    </header>
 
-    <main class="healthflex-page">
-      <div class="container">
-        <section class="healthflex-hero">
-          <p class="eyebrow">Manulife HealthFlex</p>
-          <h1>Health coverage that protects more of life’s important moments.</h1>
-          <p class="healthflex-lead">Manulife HealthFlex is designed to help you prepare for life’s unexpected health challenges with critical illness protection and flexible coverage that supports your peace of mind today and for the road ahead.</p>
-          <div class="healthflex-actions">
-            <button class="primary-btn" type="button" data-open-modal>Request a quote</button>
-            <a class="secondary-btn" href="../booking/booking.html">Book a consultation</a>
-          </div>
-        </section>
+          <button class="nav-cta" type="button" onclick="window.location.href='../booking/booking.html';">
+            Book a consultation
+          </button>
+        </div>
+      </header>
 
-        <section class="healthflex-grid" aria-label="HealthFlex overview">
-          <div class="content-panel" style="padding: 24px;">
-            <h3>Learn more about the plan</h3>
-            <p class="healthflex-lead" style="margin-top: 0; max-width: 100%;">HealthFlex gives you flexibility and support for serious medical situations, helping you focus on recovery instead of worrying about the financial impact of your diagnosis.</p>
-            <div class="video-shell">
-              <div class="video-frame">
-                <iframe src="https://www.youtube-nocookie.com/embed/5W_pCdBhUDM?si=sIhUO0J34O8ZflrX&amp;controls=0" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <main>
+        <section class="product-hero">
+          <div class="container page-hero">
+            <div>
+              <p class="eyebrow">Manulife Philippines</p>
+              <h1>Manulife Freedom</h1>
+              <p class="hero-text">
+                A savings and retirement solution designed to help you build long-term confidence,
+                protect your goals, and prepare for life’s biggest milestones with flexibility and peace of mind.
+              </p>
+
+              <div class="hero-actions">
+                <a class="primary-btn" href="#overview">Learn more</a>
+                <a class="secondary-btn" href="mailto:prince_p_garcia@manulife.com.ph">Speak with an advisor</a>
+              </div>
+
+              <ul class="trust-points" aria-label="Freedom key benefits">
+                <li>Flexible savings journey</li>
+                <li>Retirement readiness</li>
+                <li>Long-term value</li>
+              </ul>
+            </div>
+
+            <div class="hero-panel" aria-label="Freedom highlights">
+              <div class="hero-panel-inner">
+                <span class="product-badge">Savings & retirement</span>
+
+                <ul class="panel-list">
+                  <li>
+                    <span>Protection</span>
+                    <strong>Built in</strong>
+                  </li>
+                  <li>
+                    <span>Flexibility</span>
+                    <strong>Payout options</strong>
+                  </li>
+                  <li>
+                    <span>Goal focus</span>
+                    <strong>Long-term growth</strong>
+                  </li>
+                </ul>
               </div>
             </div>
-            <div class="benefits-wrap">
-              <p class="eyebrow dark" style="margin-bottom: 0.25rem;">Why people consider HealthFlex</p>
-              <div class="benefits-grid">
-                <article class="benefit-card"><div class="icon">🛡️</div><h4>Critical illness cover</h4><p>Provides cash support in the event of covered critical illnesses to help with treatment and day-to-day financial needs.</p></article>
-                <article class="benefit-card"><div class="icon">💸</div><h4>Flexible protection</h4><p>Helps you adapt your coverage according to your current priorities, family needs, and long-term health goals.</p></article>
-                <article class="benefit-card"><div class="icon">📈</div><h4>Long-term confidence</h4><p>Designed for peace of mind by preparing for medical uncertainties with a plan that supports future needs.</p></article>
+          </div>
+        </section>
+
+        <section id="overview" class="content-sections">
+          <div class="container media-stack">
+            <article class="media-card">
+              <div class="section-heading">
+                <p class="eyebrow dark">Product video</p>
+                <h2>See how Freedom fits into your long-term plans.</h2>
+              </div>
+
+              <div class="video-wrap">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/LyaSl_FIVHg?si=pqWBAY8rg35TBqfS&amp;controls=0"
+                  title="YouTube video player"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </article>
+
+            <article class="media-card">
+              <div class="section-heading">
+                <p class="eyebrow dark">Overview document</p>
+                <h2>Detailed information you can review at your own pace.</h2>
+              </div>
+
+              <div class="doc-shell">
+                <iframe
+                  src="https://docs.google.com/document/d/e/2PACX-1vSCNfc7WBPBjb6Ia4Wjo5VxQuLJeO1KJzrAyEezdioSP6VeBSqzfdNxNLjKwifrwtnsK-3WTCfWoAco/pub?embedded=true"
+                  title="Manulife Freedom overview document"
+                  loading="lazy"
+                ></iframe>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-sections faq-wrap" aria-labelledby="faq-title">
+          <div class="container">
+            <div class="faq-card">
+              <div class="section-heading center">
+                <p class="eyebrow dark">Frequently asked questions</p>
+                <h2 id="faq-title">Everything you need to know about Freedom.</h2>
+              </div>
+
+              <div class="faq-list">
+                <details class="faq-item" open>
+                  <summary>What is Manulife Freedom designed for?</summary>
+                  <div class="faq-answer">
+                    Manulife Freedom is designed for individuals who want a disciplined savings and retirement solution
+                    with a strong focus on long-term financial security, growth potential, and flexibility in planning for future milestones.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary>Is Freedom suitable for retirement planning?</summary>
+                  <div class="faq-answer">
+                    Yes. Freedom is often chosen by clients looking for a structured retirement savings approach that balances growth,
+                    protection, and future payout options as they prepare for life after work.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary>Does it offer protection benefits?</summary>
+                  <div class="faq-answer">
+                    Many savings and protection plans include value components that help provide a level of financial security for the policyholder,
+                    while supporting long-term financial goals and future needs.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary>How flexible is the plan?</summary>
+                  <div class="faq-answer">
+                    Freedom is built to accommodate different life stages and priorities. It gives you room to align your savings strategy
+                    with your retirement timeline, family needs, and overall financial goals.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary>Can I speak with an advisor before deciding?</summary>
+                  <div class="faq-answer">
+                    Absolutely. A consultation helps you understand how Freedom may fit your goals, compare it with other options,
+                    and decide whether it aligns with your personal financial plan.
+                  </div>
+                </details>
               </div>
             </div>
           </div>
-
-          <aside class="info-panel">
-            <h3>Plan highlights</h3>
-            <ul class="info-list">
-              <li><strong>Coverage focus</strong><span>Critical illness protection for serious conditions and medical events.</span></li>
-              <li><strong>Benefit design</strong><span>Structured to support financial resilience during treatment, recovery, and future planning.</span></li>
-              <li><strong>Coverage age</strong><span>Tailored to help protect individuals as they move through different life stages.</span></li>
-              <li><strong>Ideal for</strong><span>Families, professionals, and anyone seeking a stronger financial shield against health risks.</span></li>
-            </ul>
-          </aside>
         </section>
+      </main>
 
-        <section class="doc-section" aria-labelledby="document-heading">
-          <div class="content-panel" style="padding: 24px; margin-top: 30px;">
-            <h3 id="document-heading">Product information & details</h3>
-            <div class="doc-shell">
-              <iframe class="doc-frame" src="https://docs.google.com/document/d/e/2PACX-1vQyaQkqVGQMHIR1lUqYPf4LoEZbH4RSay-qXQFIdJjBVTvZDd9Nj0C9SwJw47P_t_l03gaoMdi3Bcj-/pub?embedded=true" title="Manulife HealthFlex document overview"></iframe>
-            </div>
-          </div>
-        </section>
+<footer class="site-footer">
+  <div class="container footer-grid">
 
-        <section class="faq-panel" aria-labelledby="faq-heading">
-          <p class="eyebrow dark">Frequently asked questions</p>
-          <h3 id="faq-heading">Common questions about HealthFlex</h3>
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>What is Manulife HealthFlex?</summary>
-              <p>Manulife HealthFlex is a critical illness protection plan designed to provide financial support when life-changing medical conditions occur, helping you manage treatment and recovery.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Who may benefit from this plan?</summary>
-              <p>It is suitable for individuals and families who want extra protection against unexpected health events and who value financial peace of mind during difficult medical situations.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How does it help during a serious illness?</summary>
-              <p>A HealthFlex plan may provide a lump-sum or cash benefit depending on the covered condition, helping you address medical bills, household needs, and other financial commitments while focusing on recovery.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Can I get personalized guidance before choosing a plan?</summary>
-              <p>Yes. KJScale Life can help you review your insurance needs, compare options, and recommend the right protection based on your goals, family situation, and health priorities.</p>
-            </details>
-          </div>
-        </section>
-      </div>
-    </main>
+    <!-- Brand Section -->
+    <div class="footer-brand-block">
 
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div class="footer-brand-block">
-          <a href="/" class="footer-brand" aria-label="KJScale Life Homepage">
-            <img src="kjscalefooter.svg" alt="KJScale Life Logo" class="footer-logo" />
-            <div class="footer-brand-text">
-              <span class="footer-brand-name">KJScale <span>Life</span></span>
-              <span class="footer-brand-partner">IN PARTNERSHIP WITH MANULIFE</span>
-            </div>
-          </a>
-          <p>Premium financial guidance for family protection, retirement planning, and health readiness through a trusted partnership with Manulife Philippines.</p>
+      <a href="/" class="footer-brand" aria-label="KJScale Life Homepage">
+
+        <!-- Logo -->
+        <img
+          src="kjscalefooter.svg"
+          alt="KJScale Life Logo"
+          class="footer-logo"
+        >
+
+        <!-- Brand Text -->
+        <div class="footer-brand-text">
+          <span class="footer-brand-name">
+            KJScale <span>Life</span>
+          </span>
+
+          <span class="footer-brand-partner">
+            IN PARTNERSHIP WITH MANULIFE
+          </span>
         </div>
 
-        <div class="footer-column">
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="/advisors/apply.html">Apply for Partnership</a></li>
-            <li><a href="/advisors/list.html">Advisor</a></li>
-          </ul>
-        </div>
+      </a>
 
-        <div class="footer-column">
-          <h3>Products</h3>
-          <ul>
-            <li><a href="/products/seasons100.html">Seasons 100</a></li>
-            <li><a href="/products/freedom.html">Freedom</a></li>
-            <li><a href="/products/healthflex.html">HealthFlex</a></li>
-          </ul>
-        </div>
+      <p>
+        Premium financial guidance for family protection,
+        retirement planning, and health readiness through a
+        trusted partnership with Manulife Philippines.
+      </p>
 
-        <div class="footer-column">
-          <h3>Contact</h3>
-          <ul>
-            <li><a href="tel:+639630316286">+6396-3031-6286</a></li>
-            <li><a href="mailto:prince_p_garcia@manulife.com.ph">prince_p_garcia@manulife.com.ph</a></li>
-            <li>2nd floor Yala Building Robinsons, Calindagan, Dumaguete City, Negros Oriental, Philippines, 6200</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="container footer-bottom">
-        <p>© 2026 KJScale Life. Independent advisor listing in partnership with Manulife Philippines.</p>
-        <p class="footer-disclaimer">Disclaimer: Terms, conditions, and eligibility are subject to the policy contract and advisor assessment. This website is an independent advisor listing and is not an official Manulife website.</p>
-      </div>
-    </footer>
-  </div>
-
-  <div class="modal-backdrop" aria-hidden="true">
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-title">
-      <button class="modal-close" type="button" aria-label="Close inquiry form">×</button>
-      <div class="modal-header"><p class="eyebrow dark">Request details</p><h3 id="inquiry-title">Send an inquiry</h3></div>
-      <form class="inquiry-form" id="inquiry-form">
-        <div class="field-row">
-          <label>Full name<input type="text" name="name" placeholder="Your full name" required /></label>
-          <label>Email<input type="email" name="email" placeholder="you@example.com" required /></label>
-        </div>
-        <div class="field-row">
-          <label>Phone<input type="tel" name="phone" placeholder="09XXXXXXXXX" required /></label>
-          <label>Product interest<select name="product"><option value="HealthFlex" selected>HealthFlex</option><option value="Seasons 100">Seasons 100</option><option value="Freedom">Freedom</option><option value="Not sure yet">Not sure yet</option></select></label>
-        </div>
-        <label>Message<textarea name="message" rows="4" placeholder="Tell us what you would like to plan for."></textarea></label>
-        <button class="primary-btn submit-btn" type="submit">Submit inquiry</button>
-      </form>
     </div>
+
+    <!-- Explore -->
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <ul>
+        <li><a href="/advisors/apply.html">Apply for Partnership</a></li>
+        <li><a href="/advisors/list.html">Advisor</a></li>
+      </ul>
+    </div>
+
+    <!-- Products -->
+    <div class="footer-column">
+      <h3>Products</h3>
+      <ul>
+        <li><a href="/products/seasons100.html">Seasons 100</a></li>
+        <li><a href="/products/freedom.html">Freedom</a></li>
+        <li><a href="/products/healthflex.html">HealthFlex</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-column">
+      <h3>Contact</h3>
+      <ul>
+        <li>
+          <a href="tel:+639630316286">+6396-3031-6286</a>
+        </li>
+
+        <li>
+          <a href="mailto:prince_p_garcia@manulife.com.ph">
+            prince_p_garcia@manulife.com.ph
+          </a>
+        </li>
+
+        <li>
+          2nd floor Yala Building Robinsons, Calindagan,
+          Dumaguete City, Negros Oriental, Philippines, 6200
+        </li>
+      </ul>
+    </div>
+
   </div>
 
-  <script src="../script.js"></script>
-</body>
+  <!-- Footer Bottom -->
+  <div class="container footer-bottom">
+
+    <p>
+      © 2026 KJScale Life. Independent advisor listing
+      in partnership with Manulife Philippines.
+    </p>
+
+    <p class="footer-disclaimer">
+      Disclaimer: Terms, conditions, and eligibility are subject
+      to the policy contract and advisor assessment.
+      This website is an independent advisor listing and is
+      not an official Manulife website.
+    </p>
+
+  </div>
+</footer>
+      
+    </div>
+  </body>
 </html>
