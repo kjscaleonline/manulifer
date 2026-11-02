@@ -1034,4 +1034,6 @@ textarea {
     padding-left: 1rem;
     padding-right: 1rem;
   }
+  .empty-space {
+   height: 150px;}
 }
