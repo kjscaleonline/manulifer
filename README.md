@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/kjscalehead.svg" alt="KJscale — Connecting talents, Scaling business" width="220" />
+<img src="kjscalehead.svg" alt="KJscale — Connecting talents, Scaling business" width="220" />
 
 # KJscale
 ### Connecting talents. Scaling business.
