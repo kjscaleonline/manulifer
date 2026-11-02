@@ -1,1 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Seasons 100 | KJScale Life</title>
+    <link rel="icon" type="svg" href="../kjscalehead.svg" />
+    <meta
+      name="description"
+      content="Seasons 100 and Seasons 100 Prime are temporarily under construction. Please contact Prince P. Garcia for product information."
+    />
+    <meta name="theme-color" content="#0b3b2e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest-900: #072d24;
+        --forest-800: #0d3a2f;
+        --forest-700: #12473b;
+        --forest-600: #1d5f4d;
+        --green-500: #2e8b57;
+        --green-400: #53b97c;
+        --green-300: #bfe9cf;
+        --gold-500: #c8a35a;
+        --gold-400: #d9ba7b;
+        --gold-200: #f0e3c3;
+        --cream: #f5f4ef;
+        --white: #ffffff;
+        --text: #17372d;
+        --muted: #59766b;
+        --shadow: 0 20px 45px rgba(12, 37, 31, 0.14);
+        --container: 1180px;
+      }
 
+      * { box-sizing: border-box; }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(180deg, #f5f3ee 0%, #eef5f2 100%);
+        color: var(--text);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .site-shell {
+        min-height: 100vh;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(245, 244, 239, 0.82);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(14, 54, 46, 0.08);
+      }
+
+      .nav-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 82px;
+      }
+
+      .homepage-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+      }
+
+      .homepage-brand-logo {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      .homepage-brand-wordmark {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px;
+      }
+
+      .homepage-brand-kj {
+        font-size: 24px;
+        font-weight: 800;
+        color: #004c3f;
+      }
+
+      .homepage-brand-life {
+        font-size: 24px;
+        font-weight: 500;
+        color: #00a758;
+      }
+
+      .homepage-brand-partner {
+        display: block;
+        flex-basis: 100%;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #555;
+        margin-top: -2px;
+      }
+
+      .nav-cta,
+      .primary-btn,
+      .secondary-btn {
+        border: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        cursor: pointer;
+      }
+
+      .nav-cta,
+      .primary-btn {
+        background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+        color: var(--forest-900);
+        font-weight: 800;
+        padding: 0.9rem 1.4rem;
+        border-radius: 999px;
+        box-shadow: 0 12px 28px rgba(200, 163, 90, 0.35);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .secondary-btn {
+        background: rgba(255, 255, 255, 0.5);
+        color: var(--forest-800);
+        border: 1px solid rgba(18, 71, 59, 0.12);
+        font-weight: 700;
+        padding: 0.9rem 1.4rem;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-cta:hover,
+      .primary-btn:hover,
+      .secondary-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .page-wrap {
+        padding: 64px 0 96px;
+      }
+
+      .construction-shell {
+        display: grid;
+        place-items: center;
+      }
+
+      .construction-card {
+        width: min(920px, 100%);
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(18, 71, 59, 0.08);
+        border-radius: 32px;
+        box-shadow: var(--shadow);
+        padding: clamp(28px, 5vw, 64px);
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 1rem;
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--gold-500);
+      }
+
+      .construction-card h1 {
+        margin: 0;
+        font-size: clamp(2.25rem, 5vw, 4.25rem);
+        line-height: 1.05;
+        letter-spacing: -0.06em;
+        color: var(--forest-900);
+      }
+
+      .construction-text {
+        max-width: 700px;
+        margin: 1.25rem auto 0;
+        font-size: 1.08rem;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+
+      .construction-highlight {
+        margin-top: 1.5rem;
+        padding: 1.1rem 1.4rem;
+        border-radius: 18px;
+        background: rgba(200, 163, 90, 0.08);
+        border: 1px solid rgba(200, 163, 90, 0.28);
+        color: var(--forest-800);
+        font-weight: 700;
+      }
+
+      .construction-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 2rem;
+      }
+
+      .contact-email {
+        color: var(--forest-700);
+        font-weight: 800;
+      }
+
+      .site-footer {
+        padding: 0 0 36px;
+        background: rgba(9, 30, 24, 0.98);
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 0.8fr 0.8fr 1.2fr;
+        gap: 35px;
+        align-items: start;
+        padding-top: 54px;
+      }
+
+      .footer-brand-block {
+        min-width: 0;
+      }
+
+      .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+        max-width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .footer-logo {
+        width: 58px;
+        height: 58px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      .footer-brand-text {
+        display: flex;
+        color: #00BEB7;
+        flex-direction: column;
+        gap: 5px;
+        min-width: 0;
+      }
+
+      .footer-brand-name {
+        font-size: 25px;
+        font-weight: 800;
+        line-height: 1.15;
+        color: #949D9F;
+        letter-spacing: -0.5px;
+      }
+
+      .footer-brand-name span {
+        color: #00a758;
+      }
+
+      .footer-brand-partner {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #555;
+        line-height: 1.4;
+      }
+
+      .footer-brand-block p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 360px;
+      }
+
+      .footer-column {
+        min-width: 0;
+      }
+
+      .footer-column h3 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 18px;
+        color: rgba(255, 255, 255, 0.96);
+      }
+
+      .footer-column ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .footer-column li {
+        margin-bottom: 12px;
+        font-size: 14px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .footer-column a {
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+      }
+
+      .footer-column a:hover {
+        color: #949D9F;
+      }
+
+      .footer-bottom {
+        margin-top: 40px;
+        padding-top: 25px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .footer-bottom p {
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .footer-disclaimer {
+        max-width: 900px;
+        margin-top: 10px;
+      }
+
+      @media (max-width: 1024px) {
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 35px;
+        }
+
+        .footer-brand-block {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .nav-wrap {
+          min-height: 72px;
+        }
+
+        .construction-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .primary-btn,
+        .secondary-btn,
+        .nav-cta {
+          width: 100%;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .footer-brand {
+          gap: 10px;
+        }
+
+        .footer-logo {
+          width: 48px;
+          height: 48px;
+        }
+
+        .footer-brand-name {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <div class="container nav-wrap">
+          <a href="../index.html" class="homepage-brand" aria-label="KJScale Life home">
+            <img src="../kjscalehead.svg" alt="KJScale Life Logo" class="homepage-brand-logo" />
+            <span class="homepage-brand-wordmark">
+              <span class="homepage-brand-kj">KJScale</span>
+              <span class="homepage-brand-life">Life</span>
+              <span class="homepage-brand-partner">Manulife Philippines</span>
+            </span>
+          </a>
+
+          <button class="nav-cta" type="button" onclick="window.location.href='../booking/booking.html';">
+            Book a consultation
+          </button>
+        </div>
+      </header>
+
+      <main class="page-wrap">
+        <div class="container construction-shell">
+          <section class="construction-card" aria-labelledby="construction-title">
+            <p class="eyebrow">Under construction</p>
+            <h1 id="construction-title">Seasons 100 &amp; Seasons 100 Prime</h1>
+            <p class="construction-text">
+              We are currently updating the information for <strong>Seasons 100</strong> and
+              <strong>Seasons 100 Prime</strong>. Please check back soon for the latest product details,
+              coverage highlights, and advisor guidance.
+            </p>
+            <div class="construction-highlight">
+              For information about Seasons 100 and Seasons 100 Prime, please contact:
+              <a class="contact-email" href="mailto:prince_p_garcia@manulife.com.ph">
+                prince_p_garcia@manulife.com.ph
+              </a>
+            </div>
+            <div class="construction-actions">
+              <a class="primary-btn" href="../booking/booking.html">Book a consultation</a>
+              <a class="secondary-btn" href="mailto:prince_p_garcia@manulife.com.ph">Contact advisor</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand-block">
+            <a href="../index.html" class="footer-brand" aria-label="KJScale Life Homepage">
+              <img src="../kjscalefooter.svg" alt="KJScale Life Logo" class="footer-logo" />
+              <div class="footer-brand-text">
+                <span class="footer-brand-name">KJScale <span>Life</span></span>
+                <span class="footer-brand-partner">IN PARTNERSHIP WITH MANULIFE</span>
+              </div>
+            </a>
+            <p>
+              Premium financial guidance for family protection, retirement planning, and health readiness through a
+              trusted partnership with Manulife Philippines.
+            </p>
+          </div>
+
+          <div class="footer-column">
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="../advisors/apply.html">Apply for Partnership</a></li>
+              <li><a href="../advisors/list.html">Advisor</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Products</h3>
+            <ul>
+              <li><a href="seasons100.html">Seasons 100</a></li>
+              <li><a href="freedom.html">Freedom</a></li>
+              <li><a href="healthflex.html">HealthFlex</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="tel:+639630316286">+6396-3031-6286</a></li>
+              <li><a href="mailto:prince_p_garcia@manulife.com.ph">prince_p_garcia@manulife.com.ph</a></li>
+              <li>2nd floor Yala Building Robinsons, Calindagan, Dumaguete City, Negros Oriental, Philippines, 6200</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="container footer-bottom">
+          <p>© 2026 KJScale Life. Independent advisor listing in partnership with Manulife Philippines.</p>
+          <p class="footer-disclaimer">
+            Disclaimer: Terms, conditions, and eligibility are subject to the policy contract and advisor assessment. This
+            website is an independent advisor listing and is not an official Manulife website.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
