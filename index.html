@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>KJScale Life | Manulife Philippines</title>
-    <link rel="icon" type="svg" href="kjscalehead.svg">
+    <link rel="icon" type="svg" href="kjscalehead.svg" />
     <meta
       name="description"
       content="KJScale Life, a premium financial advisory website in partnership with Manulife Philippines. Explore protection, savings, and health solutions with Kit Jasper P. Garcia."
@@ -22,10 +22,13 @@
     <div class="site-shell">
       <header class="topbar">
         <div class="container nav-wrap">
-          <a href="#top" class="brand" aria-label="KJScale Life home">
-            <span class="brand-mark">KJScale</span>
-            <span class="brand-sub">Life</span>
-            <span class="brand-partner">Manulife Philippines</span>
+          <a href="#top" class="homepage-brand" aria-label="KJScale Life home">
+            <img src="kjscalehead.svg" alt="" class="homepage-brand-mark" />
+            <span class="homepage-brand-wordmark" aria-label="KJScale Life">
+              <span class="homepage-brand-kj">KJScale</span>
+              <span class="homepage-brand-life">Life</span>
+            </span>
+            <span class="homepage-brand-partner">Manulife Philippines</span>
           </a>
 
           <button class="nav-cta" type="button" onclick="window.location.href='booking/booking.html';">Book a consultation</button>
@@ -243,27 +246,24 @@
             </div>
           </div>
 
-<!-- Empty Space -->
+          <section class="empty-space"></section>
 
-     <section class="empty-space">
-      
-     </section>
+          <section id="contact" class="contact-band">
+            <div class="container contact-wrap">
+              <div class="contact-copy">
+                <p class="eyebrow dark">Talk to an advisor</p>
+                <h2>Ready to build a stronger financial future?</h2>
+                <p>
+                  Start with a personalized review of your protection, savings, and health coverage needs.
+                </p>
+              </div>
 
-        <section id="contact" class="contact-band">
-          <div class="container contact-wrap">
-            <div class="contact-copy">
-              <p class="eyebrow dark">Talk to an advisor</p>
-              <h2>Ready to build a stronger financial future?</h2>
-              <p>
-                Start with a personalized review of your protection, savings, and health coverage needs.
-              </p>
+              <div class="contact-actions">
+                <a class="primary-btn" href="booking/booking.html">Book Consultation</a>
+                <button class="secondary-btn" type="button" onclick="window.open('https://www.facebook.com/princejasperkit', '_blank')">Send a message</button>
+              </div>
             </div>
-
-            <div class="contact-actions">
-              <a class="primary-btn" href="booking/booking.html">Book Consultation</a>
-              <button class="secondary-btn" type="button" onclick="window.open('https://www.facebook.com/princejasperkit', '_blank')">Send a message</button>
-            </div>
-          </div>
+          </section>
         </section>
       </main>
 
@@ -367,4 +367,3 @@
     <script src="script.js"></script>
   </body>
 </html>
-
