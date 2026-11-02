@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Upload your provided logo to the repository as `assets/kjscalehead.svg` -->
-<img src="assets/kjscalehead.svg" alt="KJscale — Connecting talents, Scaling business" width="220" />
+<img src="kjscalehead.svg" alt="KJscale — Connecting talents, Scaling business" width="220" />
 
 # KJscale
 ### Connecting talents. Scaling business.
@@ -17,9 +17,6 @@
   <a href="https://github.com/KJscale">
     <img src="https://img.shields.io/github/following/KJscale?label=Following&style=for-the-badge&logo=github&color=276749" alt="GitHub following" />
   </a>
-  <img src="https://komarev.com/ghpvc/?username=KJscale&label=Profile%20views&color=2F855A&style=for-the-badge" alt="Profile views" />
-</p>
-
 </div>
 
 ---
