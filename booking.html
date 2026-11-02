@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book a Consultation | KJScale Life</title>
+    <link type="svg" href="kjscalehead.svg">
+    <meta
+      name="description"
+      content="Book a consultation with KJScale Life and Manulife Philippines to discuss protection, savings, and health planning."
+    />
+    <meta name="theme-color" content="#53b97c" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --forest-900: #072d24;
+        --forest-800: #0d3a2f;
+        --forest-700: #12473b;
+        --forest-600: #1d5f4d;
+        --green-500: #2e8b57;
+        --green-400: #53b97c;
+        --green-300: #bfe9cf;
+        --gold-500: #c8a35a;
+        --gold-400: #d9ba7b;
+        --gold-200: #f0e3c3;
+        --cream: #f5f4ef;
+        --white: #ffffff;
+        --text: #17372d;
+        --muted: #59766b;
+        --shadow: 0 20px 45px rgba(12, 37, 31, 0.14);
+        --radius-lg: 28px;
+        --radius-md: 20px;
+        --radius-sm: 14px;
+        --container: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", sans-serif;
+        background: var(--green-400);
+        color: var(--text);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      .container {
+        width: min(var(--container), calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .site-shell {
+        min-height: 100vh;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(245, 244, 239, 0.82);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(14, 54, 46, 0.08);
+      }
+
+      .nav-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 82px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .brand-mark,
+      .brand-sub {
+        font-size: clamp(1.35rem, 2vw, 1.8rem);
+        line-height: 1;
+      }
+
+      .brand-mark {
+        color: var(--forest-800);
+      }
+
+      .brand-sub {
+        color: var(--gold-500);
+      }
+
+      .brand-partner {
+        display: inline-block;
+        margin-left: 6px;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .topnav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        color: var(--text);
+        font-size: 0.96rem;
+        font-weight: 600;
+      }
+
+      .topnav a {
+        position: relative;
+        opacity: 0.85;
+      }
+
+      .topnav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -8px;
+        width: 100%;
+        height: 2px;
+        background: var(--gold-500);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform 0.2s ease;
+      }
+
+      .topnav a:hover::after,
+      .topnav a:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      .nav-cta,
+      .primary-btn,
+      .secondary-btn {
+        border: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+
+      .nav-cta,
+      .primary-btn {
+        background: linear-gradient(135deg, var(--gold-500), var(--gold-400));
+        color: var(--forest-900);
+        font-weight: 800;
+        padding: 0.9rem 1.4rem;
+        border-radius: 999px;
+        box-shadow: 0 12px 28px rgba(200, 163, 90, 0.35);
+      }
+
+      .secondary-btn {
+        background: rgba(255, 255, 255, 0.5);
+        color: var(--forest-800);
+        border: 1px solid rgba(18, 71, 59, 0.12);
+        font-weight: 700;
+        padding: 0.9rem 1.4rem;
+        border-radius: 999px;
+      }
+
+      .nav-cta:hover,
+      .primary-btn:hover,
+      .secondary-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .booking-main {
+        padding: 32px 0 60px;
+        background: var(--green-400);
+      }
+
+      .booking-panel {
+        display: grid;
+        grid-template-columns: 0.9fr 1.6fr;
+        gap: 22px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 32px;
+        padding: 22px;
+        box-shadow: 0 24px 60px rgba(8, 29, 25, 0.1);
+      }
+
+      .booking-copy {
+        background: rgba(7, 45, 36, 0.18);
+        border-radius: 26px;
+        padding: 28px 22px;
+        color: var(--white);
+      }
+
+      .eyebrow {
+        margin: 0 0 1rem;
+        font-size: 0.74rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--gold-200);
+      }
+
+      .booking-copy h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 4vw, 3.2rem);
+        line-height: 1.04;
+        letter-spacing: -0.06em;
+        color: var(--white);
+      }
+
+      .booking-copy p {
+        margin: 1rem 0 0;
+        color: rgba(255, 255, 255, 0.86);
+        line-height: 1.7;
+        font-size: 1rem;
+      }
+
+      .booking-meta {
+        display: grid;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .meta-pill {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        padding: 0.7rem 0.95rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        font-size: 0.86rem;
+        font-weight: 700;
+        color: var(--white);
+      }
+
+      .calendar-shell {
+        position: relative;
+        min-height: 720px;
+        border-radius: 28px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(8, 29, 25, 0.06);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+      }
+
+      .calendly-inline-widget {
+        width: 100%;
+        min-width: 320px;
+        height: 100%;
+        min-height: 720px;
+        border: 0;
+      }
+
+      .site-footer {
+        padding: 0 0 36px;
+        background: rgba(9, 30, 24, 0.98);
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.8fr 0.8fr 1fr;
+        gap: 28px;
+        padding: 70px 0 40px;
+      }
+
+      .footer-brand {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 1rem;
+        color: var(--white);
+      }
+
+      .footer-brand .brand-mark,
+      .footer-brand .brand-sub,
+      .footer-brand .brand-partner {
+        color: var(--white);
+      }
+
+      .footer-brand-block p {
+        margin: 0;
+        line-height: 1.7;
+        max-width: 420px;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      .site-footer h3 {
+        margin: 0 0 1rem;
+        font-size: 1.05rem;
+        color: var(--white);
+      }
+
+      .site-footer ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .site-footer a {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .footer-bottom {
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: grid;
+        gap: 8px;
+        color: rgba(255, 255, 255, 0.66);
+      }
+
+      .footer-bottom p {
+        margin: 0;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 980px) {
+        .topnav {
+          display: none;
+        }
+
+        .booking-panel,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .calendar-shell,
+        .calendly-inline-widget {
+          min-height: 680px;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .nav-wrap {
+          min-height: 72px;
+        }
+
+        .brand-partner {
+          display: none;
+        }
+
+        .booking-main {
+          padding: 18px 0 36px;
+        }
+
+        .booking-panel {
+          padding: 14px;
+          border-radius: 22px;
+        }
+
+        .booking-copy {
+          padding: 22px 18px;
+        }
+
+        .calendar-shell,
+        .calendly-inline-widget {
+          min-height: 600px;
+        }
+      }
+
+          <!-- CSS header -->
+    .homepage-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .homepage-brand-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .homepage-brand-wordmark {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .homepage-brand-kj {
+      font-size: 24px;
+      font-weight: 800;
+      color: #004c3f;
+    }
+
+    .homepage-brand-life {
+      font-size: 24px;
+      font-weight: 500;
+      color: #00a758;
+    }
+
+    .homepage-brand-partner {
+      display: block;
+      flex-basis: 100%;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #555;
+      margin-top: -2px;
+    }
+    <!-- footer css -->
+    
+
+/* =========================
+   FOOTER BRAND LOGO
+========================= */
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+.footer-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-brand-text {
+  display: flex;
+  color: #00BEB7;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.footer-brand-name {
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #949D9F;
+  letter-spacing: -0.5px;
+}
+
+.footer-brand-name span {
+  color: #00a758;
+}
+
+.footer-brand-partner {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #555;
+  line-height: 1.4;
+}
+
+/* =========================
+   FOOTER LAYOUT
+========================= */
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 0.8fr 1.2fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.footer-brand-block p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #666;
+  max-width: 360px;
+}
+
+.footer-column {
+  min-width: 0;
+}
+
+.footer-column h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column li {
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: #949D9F;
+}
+
+/* =========================
+   FOOTER BOTTOM
+========================= */
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.footer-bottom p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #777;
+}
+
+.footer-disclaimer {
+  max-width: 900px;
+  margin-top: 10px;
+}
+
+/* =========================
+   TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+  }
+
+  .footer-brand-block {
+    grid-column: 1 / -1;
+  }
+
+  .footer-brand-block p {
+    max-width: 600px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-brand-block {
+    grid-column: auto;
+  }
+
+  .footer-brand {
+    gap: 10px;
+  }
+
+  .footer-logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .footer-brand-name {
+    font-size: 22px;
+  }
+
+  .footer-brand-partner {
+    font-size: 8px;
+    color: #949D9F;
+    letter-spacing: 0.7px;
+  }
+
+  .footer-brand-block p {
+    font-size: 13px;
+  }
+
+  .footer-column h3 {
+    margin-bottom: 12px;
+  }
+
+  .footer-bottom {
+    margin-top: 30px;
+    padding-top: 20px;
+  }
+
+  .footer-bottom p {
+    font-size: 11px;
+  }
+}
+
+    </style>
+  </head>
+  <body>
+<div class="site-shell">
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a href="#top" class="homepage-brand" aria-label="KJScale Life home">
+
+        <!-- Logo beside text -->
+        <img
+          src="images/kjscale-logo.png"
+          alt="KJScale Life Logo"
+          class="homepage-brand-logo"
+        >
+
+        <!-- Brand text -->
+        <span class="homepage-brand-wordmark">
+          <span class="homepage-brand-kj">KJScale</span>
+          <span class="homepage-brand-life">Life</span>
+
+          <span class="homepage-brand-partner">
+            Manulife Philippines
+          </span>
+        </span>
+
+      </a>
+
+
+        </div>
+      </header>
+
+      <main class="booking-main">
+        <div class="container">
+          <section class="booking-panel" aria-label="Book a consultation section">
+            <div class="booking-copy">
+              <p class="eyebrow">Schedule a consultation</p>
+              <h1>Let’s map out your next financial move.</h1>
+              <p>
+                Book a 30-minute session to discuss your protection, savings, and health goals with a
+                trusted advisor in partnership with Manulife Philippines.
+              </p>
+
+              <div class="booking-meta">
+                <span class="meta-pill">30-minute session</span>
+                <span class="meta-pill">Virtual or by appointment</span>
+                <span class="meta-pill">Tailored financial guidance</span>
+              </div>
+            </div>
+
+            <div class="calendar-shell">
+              <div
+                class="calendly-inline-widget"
+                data-url="https://calendly.com/princekitjaspergarcia/30min?hide_event_type_details=1&hide_gdpr_banner=1"
+                style="min-width: 320px; height: 100%;"
+              ></div>
+              <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-grid">
+          <div class="footer-brand-block">
+            <div class="brand footer-brand" aria-label="KJScale Life brand">
+              <span class="brand-mark">KJScale</span>
+              <span class="brand-sub">Life</span>
+              <span class="brand-partner">Manulife Philippines</span>
+            </div>
+            <p>
+              Premium financial guidance for family protection, retirement planning, and health readiness
+              through a trusted partnership with Manulife Philippines.
+            </p>
+          </div>
+
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="/advisors/apply.html">Apply for Partnership</a></li>
+              <li><a href="/advisors/list.html">Advisor</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Products</h3>
+            <ul>
+              <li><a href="/products/seasons100.html" target="_blank" rel="noreferrer">Seasons 100</a></li>
+              <li><a href="/products/freedom.html" target="_blank" rel="noreferrer">Freedom</a></li>
+              <li><a href="/products/healthflex.html" target="_blank" rel="noreferrer">HealthFlex</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li><a href="tel:+639630316286">+6396-3031-6286</a></li>
+              <li><a href="mailto:prince_p_garcia@manulife.com.ph">prince_p_garcia@manulife.com.ph</a></li>
+              <li>2nd floor Yala Building Robinsons, Calindagan, Dumaguete City, Negros Oriental Philippines, 6200</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="container footer-bottom">
+          <p>© 2026 KJScale Life. Independent advisor listing in partnership with Manulife Philippines.</p>
+          <p>
+            Disclaimer: Terms, conditions, and eligibility are subject to the policy contract and advisor assessment.
+            This website is an independent advisor listing and is not an official Manulife website.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
