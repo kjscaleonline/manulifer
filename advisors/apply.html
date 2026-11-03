@@ -46,6 +46,7 @@
         padding: 14px 0 90px;
       }
 
+      .video-shell,
       .embed-shell {
         position: relative;
         background: rgba(255, 255, 255, 0.7);
@@ -53,6 +54,19 @@
         border-radius: 30px;
         padding: clamp(14px, 2vw, 22px);
         box-shadow: var(--shadow);
+      }
+
+      .video-shell {
+        margin-bottom: 24px;
+      }
+
+      .video-embed {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 22px;
+        background: #000;
       }
 
       .form-embed {
@@ -69,9 +83,14 @@
           padding-top: 44px;
         }
 
+        .video-shell,
         .embed-shell {
           padding: 10px;
           border-radius: 18px;
+        }
+
+        .video-embed {
+          border-radius: 12px;
         }
 
         .form-embed {
@@ -326,6 +345,17 @@
 
         <section class="apply-wrap">
           <div class="container">
+            <div class="video-shell">
+              <iframe
+                class="video-embed"
+                src="https://www.youtube-nocookie.com/embed/ZCzedOjV6WE?si=ZBmDE-9vvvty6Mys&amp;controls=0"
+                title="KJScale Life partnership application video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+
             <div class="embed-shell">
               <iframe
                 class="form-embed"
