@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Videos | KJScale Life</title>
-    <meta name="description" content="KJScale Life videos with Manulife Philippines." />
+    <title>Manulife Stories | KJScale Life</title>
+    <meta name="description" content="Watch customer stories from Manulife Philippines in a mobile-friendly video reel." />
     <meta name="theme-color" content="#0b3b2e" />
     <link rel="icon" type="image/svg+xml" href="../kjscalehead.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,6 +15,7 @@
     />
     <link rel="stylesheet" href="../style.css" />
     <style>
+      /* Homepage brand and footer styles, scoped to this page. */
       .homepage-brand {
         display: flex;
         align-items: center;
@@ -37,15 +38,15 @@
       }
 
       .homepage-brand-kj {
+        color: #004c3f;
         font-size: 24px;
         font-weight: 800;
-        color: #004c3f;
       }
 
       .homepage-brand-life {
+        color: #00a758;
         font-size: 24px;
         font-weight: 500;
-        color: #00a758;
       }
 
       .homepage-brand-partner {
@@ -103,6 +104,7 @@
       }
 
       .footer-grid {
+        display: grid;
         grid-template-columns: 1.5fr 0.8fr 0.8fr 1.2fr;
         gap: 35px;
         align-items: start;
@@ -126,7 +128,6 @@
       }
 
       .footer-column ul {
-        display: block;
         padding: 0;
         margin: 0;
         list-style: none;
@@ -150,7 +151,6 @@
       }
 
       .footer-bottom {
-        display: block;
         padding-top: 25px;
         margin-top: 40px;
         border-top: 1px solid rgba(0, 0, 0, 0.1);
@@ -167,25 +167,111 @@
         margin-top: 10px;
       }
 
-      .empty-videos {
-        display: grid;
-        min-height: 48vh;
-        place-items: center;
-        padding: 64px 0;
+      .reels-page {
+        padding: 34px 0 56px;
+        background: #f5f7f5;
+      }
+
+      .reels-heading {
+        max-width: 760px;
+        margin: 0 auto 28px;
         text-align: center;
       }
 
-      .empty-videos h1 {
+      .reels-eyebrow {
+        margin: 0 0 8px;
+        color: #087c53;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .reels-heading h1 {
         margin: 0;
-        color: var(--forest-900);
-        font-size: clamp(2rem, 5vw, 3.25rem);
+        color: #123b2e;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
         letter-spacing: -0.05em;
       }
 
-      .empty-videos p {
-        margin: 14px 0 0;
-        color: var(--muted);
-        font-size: 1.05rem;
+      .reels-heading p:last-child {
+        margin: 10px 0 0;
+        color: #5d6862;
+      }
+
+      .reel-feed {
+        display: grid;
+        justify-items: center;
+        gap: 28px;
+        max-width: 1000px;
+        margin: 0 auto;
+        scroll-snap-type: y proximity;
+      }
+
+      .reel-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(20px, 5vw, 56px);
+        width: 100%;
+        min-height: min(78svh, 760px);
+        padding: 24px;
+        scroll-snap-align: center;
+      }
+
+      .reel-frame {
+        position: relative;
+        flex: 0 1 auto;
+        width: min(100%, 405px);
+        height: min(76svh, 720px);
+        aspect-ratio: 9 / 16;
+        overflow: hidden;
+        border-radius: 22px;
+        background: #101512;
+        box-shadow: 0 24px 70px rgba(11, 59, 46, 0.2);
+      }
+
+      .reel-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .reel-caption {
+        width: min(100%, 350px);
+      }
+
+      .reel-caption h2 {
+        margin: 0;
+        color: #123b2e;
+        font-size: clamp(1.4rem, 2.5vw, 2rem);
+        letter-spacing: -0.04em;
+      }
+
+      .reel-caption p {
+        color: #59645e;
+        line-height: 1.7;
+      }
+
+      .reel-source {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 999px;
+        background: #087c53;
+        color: #fff;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+
+      .reel-source:hover {
+        transform: translateY(-2px);
+        background: #065f40;
       }
 
       @media (max-width: 1024px) {
@@ -203,7 +289,43 @@
         }
       }
 
-      @media (max-width: 600px) {
+      @media (max-width: 700px) {
+        .reels-page {
+          padding: 26px 0 40px;
+        }
+
+        .reels-heading {
+          padding: 0 18px;
+          margin-bottom: 16px;
+        }
+
+        .reel-card {
+          flex-direction: column;
+          gap: 16px;
+          min-height: auto;
+          padding: 12px 16px 28px;
+          scroll-snap-align: start;
+        }
+
+        .reel-frame {
+          width: min(calc(100vw - 32px), 405px);
+          height: min(68svh, 690px);
+          border-radius: 18px;
+        }
+
+        .reel-caption {
+          width: min(100%, 405px);
+        }
+
+        .reel-caption h2 {
+          font-size: 1.25rem;
+        }
+
+        .reel-caption p {
+          margin: 8px 0 12px;
+          font-size: 0.92rem;
+        }
+
         .footer-grid {
           grid-template-columns: 1fr;
           gap: 28px;
@@ -249,6 +371,15 @@
           font-size: 11px;
         }
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
     </style>
   </head>
   <body>
@@ -263,15 +394,44 @@
               <span class="homepage-brand-partner">Manulife Philippines</span>
             </span>
           </a>
-
+          <button class="nav-cta" type="button" onclick="window.location.href='../booking/booking.html';">Book a consultation</button>
         </div>
       </header>
 
       <main id="top">
-        <section class="empty-videos" aria-labelledby="empty-videos-title">
+        <section class="reels-page" aria-labelledby="reels-title">
           <div class="container">
-            <h1 id="empty-videos-title">No videos at the moment</h1>
-            <p>Please check back later for updates.</p>
+            <div class="reels-heading">
+              <p class="reels-eyebrow">Stories from Manulife Philippines</p>
+              <h1 id="reels-title">Real stories. Real peace of mind.</h1>
+              <p>Watch a customer story from Manulife Philippines in a portrait-friendly, mobile-ready player.</p>
+            </div>
+
+            <div class="reel-feed" aria-label="Manulife customer story videos">
+              <article class="reel-card" aria-labelledby="customer-story-title">
+                <div class="reel-frame">
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/S9XIBKBz5k0?playsinline=1&rel=0"
+                    title="Manulife Customer Stories | Manulife PH"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+                <div class="reel-caption">
+                  <p class="reels-eyebrow">Customer story</p>
+                  <h2 id="customer-story-title">Manulife Customer Stories | Manulife PH</h2>
+                  <p>Hear people share their experiences with Manulife. This video is published on YouTube by Manulife Philippines.</p>
+                  <a
+                    class="reel-source"
+                    href="https://www.youtube.com/watch?v=S9XIBKBz5k0"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Watch on YouTube</a>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
       </main>
