@@ -9,56 +9,19 @@
     <link rel="icon" type="image/svg+xml" href="../kjscalehead.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../style.css" />
     <style>
       /* Keep the homepage branding local to this page. */
-      .homepage-brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        text-decoration: none;
-      }
-
-      .homepage-brand-logo {
-        width: 48px;
-        height: 48px;
-        object-fit: contain;
-        flex-shrink: 0;
-      }
-
-      .homepage-brand-wordmark {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 4px;
-      }
-
+      .homepage-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+      .homepage-brand-logo { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
+      .homepage-brand-wordmark { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
       .homepage-brand-kj { color: #004c3f; font-size: 24px; font-weight: 800; }
       .homepage-brand-life { color: #00a758; font-size: 24px; font-weight: 500; }
-      .homepage-brand-partner {
-        display: block;
-        flex-basis: 100%;
-        margin-top: -2px;
-        color: #555;
-        font-size: 10px;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-      }
+      .homepage-brand-partner { display: block; flex-basis: 100%; margin-top: -2px; color: #555; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
 
       /* Homepage footer styling, scoped to this page. */
-      .site-footer .footer-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 14px;
-        max-width: 100%;
-        margin-bottom: 20px;
-        text-decoration: none;
-      }
-
+      .site-footer .footer-brand { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; margin-bottom: 20px; text-decoration: none; }
       .footer-logo { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
       .footer-brand-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; color: #00beb7; }
       .footer-brand-name { color: #949d9f; font-size: 25px; font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; }
@@ -76,21 +39,9 @@
       .site-footer .footer-bottom p { margin: 0; color: #777; font-size: 12px; line-height: 1.8; }
       .site-footer .footer-disclaimer { max-width: 900px; margin-top: 10px !important; }
 
-      .reels-page {
-        padding: 26px 0 0;
-        overflow: hidden;
-        background: #f5f7f5;
-      }
-
+      .reels-page { padding: 26px 0 0; overflow: hidden; background: #f5f7f5; }
       .reels-heading { max-width: 760px; padding: 0 16px 18px; margin: 0 auto; text-align: center; }
-      .reels-eyebrow {
-        margin: 0 0 8px;
-        color: #087c53;
-        font-size: 0.75rem;
-        font-weight: 800;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
+      .reels-eyebrow { margin: 0 0 8px; color: #087c53; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
       .reels-heading h1 { margin: 0; color: #123b2e; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.05em; }
       .reels-heading > p:last-child { margin: 10px 0 0; color: #5d6862; }
 
@@ -107,7 +58,6 @@
         scrollbar-color: #3a775d #e6ece8;
         background: #0b1511;
       }
-
       .reel-card {
         position: relative;
         display: grid;
@@ -120,7 +70,6 @@
         scroll-snap-stop: always;
         background: radial-gradient(ellipse at 50% 40%, #254437 0%, #14241d 48%, #09120e 100%);
       }
-
       .reel-card::before {
         position: absolute;
         z-index: -1;
@@ -132,7 +81,6 @@
         filter: blur(80px);
         animation: reel-glow 9s ease-in-out infinite alternate;
       }
-
       .reel-player {
         position: relative;
         width: auto;
@@ -146,9 +94,7 @@
         box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
         animation: reel-enter 500ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
       }
-
       .reel-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-
       .reel-overlay {
         position: absolute;
         inset: auto 0 0;
@@ -162,38 +108,12 @@
         pointer-events: none;
         background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
       }
-
       .reel-details { min-width: 0; text-align: left; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5); }
       .reel-details .reels-eyebrow { color: #a4f0c5; }
       .reel-details h2 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.35rem); letter-spacing: -0.03em; }
       .reel-details p { margin: 7px 0 0; color: rgba(255, 255, 255, 0.86); font-size: 0.82rem; line-height: 1.5; }
-      .reel-youtube {
-        flex: 0 0 auto;
-        display: inline-flex;
-        align-items: center;
-        min-height: 38px;
-        padding: 0 12px;
-        border: 1px solid rgba(255, 255, 255, 0.65);
-        border-radius: 999px;
-        color: #fff;
-        font-size: 0.75rem;
-        font-weight: 700;
-        text-decoration: none;
-        pointer-events: auto;
-        backdrop-filter: blur(8px);
-        transition: background-color 180ms ease, transform 180ms ease;
-      }
-      .reel-youtube:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.2); }
-      .reel-youtube:focus-visible, .reel-nav:focus-visible { outline: 3px solid #a4f0c5; outline-offset: 3px; }
-
-      .reel-controls {
-        position: absolute;
-        z-index: 2;
-        right: max(20px, calc((100% - 510px) / 2));
-        bottom: 28px;
-        display: grid;
-        gap: 10px;
-      }
+      .reel-nav:focus-visible { outline: 3px solid #a4f0c5; outline-offset: 3px; }
+      .reel-controls { position: absolute; z-index: 2; right: max(20px, calc((100% - 510px) / 2)); bottom: 28px; display: grid; gap: 10px; }
       .reel-nav {
         display: grid;
         width: 42px;
@@ -209,7 +129,6 @@
         transition: transform 180ms ease, background-color 180ms ease;
       }
       .reel-nav:hover { transform: scale(1.06); background: #087c53; }
-
       .feed-hint { padding: 14px 16px 24px; margin: 0; color: #5d6862; text-align: center; font-size: 0.85rem; }
 
       @keyframes reel-enter { from { opacity: 0.65; transform: scale(0.97) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
@@ -220,7 +139,6 @@
         .site-footer .footer-brand-block { grid-column: 1 / -1; }
         .site-footer .footer-brand-block p { max-width: 600px; }
       }
-
       @media (max-width: 700px) {
         .reels-page { padding-top: 22px; }
         .reels-heading { padding-bottom: 14px; }
@@ -231,7 +149,6 @@
         .reel-controls { right: 12px; bottom: 18px; }
         .reel-nav { width: 38px; height: 38px; }
         .reel-overlay { padding: 48px 58px 18px 16px; }
-        .reel-youtube { min-height: 34px; padding: 0 10px; font-size: 0.7rem; }
         .site-footer .footer-grid { grid-template-columns: 1fr; gap: 28px; }
         .site-footer .footer-brand-block { grid-column: auto; }
         .site-footer .footer-brand { gap: 10px; }
@@ -243,13 +160,58 @@
         .site-footer .footer-bottom { padding-top: 20px; margin-top: 30px; }
         .site-footer .footer-bottom p { font-size: 11px; }
       }
-
       @media (max-width: 380px) {
         .reel-details p { display: none; }
         .reel-overlay { align-items: end; }
-        .reel-youtube { padding: 0 8px; }
       }
 
+      /* Immersive, page-only Shorts-style layout; leave the shared site stylesheet untouched. */
+      html, body { width: 100%; height: 100%; overflow: hidden; }
+      .site-shell { width: 100%; height: 100%; min-height: 0; overflow: hidden; }
+      .site-shell > .topbar, .site-shell > .site-footer, .feed-hint { display: none; }
+      main, .reels-page { width: 100%; height: 100%; min-height: 0; }
+      .reels-page { padding: 0; background: #050807; }
+      .reels-heading {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .reel-feed {
+        --feed-height: 100vh;
+        --feed-height: 100svh;
+        --feed-height: 100dvh;
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        min-height: 0;
+        scrollbar-width: none;
+      }
+      .reel-feed::-webkit-scrollbar { display: none; }
+      .reel-card { width: 100%; min-height: var(--feed-height); height: var(--feed-height); padding: 0; }
+      .reel-player {
+        width: auto;
+        height: min(var(--feed-height), 100vh, 760px);
+        height: min(var(--feed-height), 100svh, 760px);
+        height: min(var(--feed-height), 100dvh, 760px);
+        max-width: min(100%, 430px);
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .reel-overlay { padding-bottom: max(22px, env(safe-area-inset-bottom)); }
+      .reel-controls { bottom: max(22px, env(safe-area-inset-bottom)); }
+      @media (max-width: 700px) {
+        .reel-player { width: min(100%, 430px); height: var(--feed-height); max-height: var(--feed-height); }
+        .reel-controls { right: max(12px, env(safe-area-inset-right)); }
+        .reel-overlay { padding-right: max(58px, calc(46px + env(safe-area-inset-right))); }
+      }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
       }
@@ -293,13 +255,8 @@
                 <span class="footer-brand-partner">IN PARTNERSHIP WITH MANULIFE</span>
               </div>
             </a>
-            <p>
-              Premium financial guidance for family protection,
-              retirement planning, and health readiness through a
-              trusted partnership with Manulife Philippines.
-            </p>
+            <p>Premium financial guidance for family protection, retirement planning, and health readiness through a trusted partnership with Manulife Philippines.</p>
           </div>
-
           <div class="footer-column">
             <h3>Explore</h3>
             <ul>
@@ -308,7 +265,6 @@
               <li><a href="/advisors/list.html">Advisor</a></li>
             </ul>
           </div>
-
           <div class="footer-column">
             <h3>Products</h3>
             <ul>
@@ -317,7 +273,6 @@
               <li><a href="/products/healthflex.html">HealthFlex</a></li>
             </ul>
           </div>
-
           <div class="footer-column">
             <h3>Contact</h3>
             <ul>
@@ -327,13 +282,9 @@
             </ul>
           </div>
         </div>
-
         <div class="container footer-bottom">
           <p>© 2026 KJScale Life. Independent advisor listing in partnership with Manulife Philippines.</p>
-          <p class="footer-disclaimer">
-            Disclaimer: Terms, conditions, and eligibility are subject to the policy contract and advisor assessment.
-            This website is an independent advisor listing and is not an official Manulife website.
-          </p>
+          <p class="footer-disclaimer">Disclaimer: Terms, conditions, and eligibility are subject to the policy contract and advisor assessment. This website is an independent advisor listing and is not an official Manulife website.</p>
         </div>
       </footer>
     </div>
@@ -380,7 +331,6 @@
                   <h2>${story.title}</h2>
                   <p>${story.description}</p>
                 </div>
-                <a class="reel-youtube" href="https://youtu.be/${story.id}" target="_blank" rel="noopener noreferrer" aria-label="Open this story on YouTube">YouTube ↗</a>
               </div>
             </div>
           `;
