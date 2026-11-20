@@ -1,4 +1,4 @@
-{% raw %}<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -12,88 +12,76 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../style.css" />
     <style>
-      body.advisor-login-page {
-        position: relative;
-        isolation: isolate;
-        min-height: 100vh;
-      }
+      /* Keep the same home-page header and footer styling; only the page background is customized. */
+      body.advisor-login-page { position: relative; isolation: isolate; min-height: 100vh; }
       body.advisor-login-page::before {
-        content: "";
-        position: fixed;
-        z-index: -2;
-        inset: -12px;
-        background-image: linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)), url("../manulife_brand.gif");
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: cover;
-        filter: blur(3px);
-        transform: scale(1.02);
-        pointer-events: none;
+        content: ""; position: fixed; z-index: -2; inset: -12px;
+        background-image: linear-gradient(rgba(255,255,255,.38), rgba(255,255,255,.38)), url("../manulife_brand.gif");
+        background-position: center; background-repeat: no-repeat; background-size: cover;
+        filter: blur(3px); transform: scale(1.02); pointer-events: none;
       }
-      body.advisor-login-page::after {
-        content: "";
-        position: fixed;
-        z-index: -1;
-        inset: 0;
-        background: rgba(247, 250, 248, 0.42);
-        pointer-events: none;
-      }
-      body.advisor-login-page .site-shell {
-        position: relative;
-        min-height: 100vh;
-        background: transparent;
-      }
-      body.advisor-login-page .topbar,
-      body.advisor-login-page .site-footer {
-        position: relative;
-        z-index: 1;
-        background: rgba(255, 255, 255, 0.96);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-      }
-      body.advisor-login-page main {
-        position: relative;
-        z-index: 1;
-      }
+      body.advisor-login-page::after { content: ""; position: fixed; z-index: -1; inset: 0; background: rgba(247,250,248,.42); pointer-events: none; }
+      body.advisor-login-page .site-shell { position: relative; min-height: 100vh; background: transparent; }
+      body.advisor-login-page main { position: relative; z-index: 1; }
+
       .homepage-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
       .homepage-brand-logo { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
       .homepage-brand-wordmark { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
       .homepage-brand-kj { color: #004c3f; font-size: 24px; font-weight: 800; }
       .homepage-brand-life { color: #00a758; font-size: 24px; font-weight: 500; }
       .homepage-brand-partner { display: block; flex-basis: 100%; margin-top: -2px; color: #555; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+
       .footer-brand { display: inline-flex; align-items: center; gap: 14px; max-width: 100%; margin-bottom: 20px; text-decoration: none; }
       .footer-logo { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
       .footer-brand-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; color: #00beb7; }
       .footer-brand-name { color: #949d9f; font-size: 25px; font-weight: 800; line-height: 1.15; letter-spacing: -0.5px; }
       .footer-brand-name span { color: #00a758; }
       .footer-brand-partner { color: #555; font-size: 9px; font-weight: 700; letter-spacing: 1px; line-height: 1.4; }
-      .footer-grid { display: grid; grid-template-columns: 1.5fr 0.8fr 0.8fr 1.2fr; gap: 35px; align-items: start; }
+      .footer-grid { display: grid; grid-template-columns: 1.5fr .8fr .8fr 1.2fr; gap: 35px; align-items: start; }
       .footer-brand-block p { max-width: 360px; color: #666; font-size: 14px; line-height: 1.8; }
       .footer-column { min-width: 0; }
       .footer-column h3 { margin-bottom: 18px; font-size: 16px; font-weight: 700; }
       .footer-column ul { padding: 0; margin: 0; list-style: none; }
       .footer-column li { margin-bottom: 12px; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
-      .footer-column a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+      .footer-column a { color: inherit; text-decoration: none; transition: color .2s ease; }
       .footer-column a:hover { color: #949d9f; }
-      .footer-bottom { padding-top: 25px; margin-top: 40px; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+      .footer-bottom { padding-top: 25px; margin-top: 40px; border-top: 1px solid rgba(0,0,0,.1); }
       .footer-bottom p { color: #777; font-size: 12px; line-height: 1.8; }
       .footer-disclaimer { max-width: 900px; margin-top: 10px; }
+
       .advisor-auth { min-height: 480px; padding: 72px 0 90px; }
-      .auth-card { width: min(100%, 480px); margin: 0 auto; padding: clamp(24px, 5vw, 42px); border: 1px solid rgba(17, 71, 59, 0.1); border-radius: 24px; background: rgba(255, 255, 255, 0.86); box-shadow: 0 20px 50px rgba(12, 37, 31, 0.09); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-      .auth-eyebrow { margin: 0 0 10px; color: #087c53; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-      .auth-card h1 { margin: 0; color: #123b2e; font-size: clamp(2rem, 5vw, 2.7rem); letter-spacing: -0.06em; }
+      .auth-card { width: min(100%, 480px); margin: 0 auto; padding: clamp(24px, 5vw, 42px); border: 1px solid rgba(17,71,59,.1); border-radius: 24px; background: rgba(255,255,255,.86); box-shadow: 0 20px 50px rgba(12,37,31,.09); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+      .auth-eyebrow { margin: 0 0 10px; color: #087c53; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+      .auth-card h1 { margin: 0; color: #123b2e; font-size: clamp(2rem,5vw,2.7rem); letter-spacing: -.06em; }
       .auth-intro { margin: 12px 0 28px; color: #5d6862; line-height: 1.7; }
       .auth-form { display: grid; gap: 18px; }
-      .auth-field { display: grid; gap: 8px; color: #123b2e; font-size: 0.92rem; font-weight: 700; }
+      .auth-field { display: grid; gap: 8px; color: #123b2e; font-size: .92rem; font-weight: 700; }
       .auth-field input { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid #cbd7d0; border-radius: 10px; background: #fff; color: #18372a; }
-      .auth-field input:focus { outline: 3px solid rgba(0, 167, 88, 0.18); border-color: #087c53; }
+      .auth-field input:focus { outline: 3px solid rgba(0,167,88,.18); border-color: #087c53; }
       .auth-submit { width: 100%; min-height: 50px; cursor: pointer; }
       .auth-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
-      .auth-links a { color: #087c53; font-size: 0.9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-      .auth-note { margin: 22px 0 0; color: #5d6862; font-size: 0.82rem; line-height: 1.6; }
-      .auth-status { min-height: 1.5em; margin: 0; color: #8a3c18; font-size: 0.9rem; line-height: 1.5; }
-      @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px; } .footer-brand-block { grid-column: 1 / -1; } .footer-brand-block p { max-width: 600px; } }
-      @media (max-width: 600px) { body.advisor-login-page::before { background-position: center; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } .footer-brand-block { grid-column: auto; } .footer-brand { gap: 10px; } .footer-logo { width: 48px; height: 48px; } .footer-brand-name { font-size: 22px; } .footer-brand-partner { color: #949d9f; font-size: 8px; letter-spacing: 0.7px; } .footer-brand-block p { font-size: 13px; } .footer-column h3 { margin-bottom: 12px; } .footer-bottom { margin-top: 30px; padding-top: 20px; } .footer-bottom p { font-size: 11px; } .advisor-auth { padding: 48px 0 64px; } }
+      .auth-links a { color: #087c53; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+      .auth-note { margin: 22px 0 0; color: #5d6862; font-size: .82rem; line-height: 1.6; }
+      .auth-status { min-height: 1.5em; margin: 0; color: #8a3c18; font-size: .9rem; line-height: 1.5; }
+
+      @media (max-width: 1024px) {
+        .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 35px; }
+        .footer-brand-block { grid-column: 1 / -1; }
+        .footer-brand-block p { max-width: 600px; }
+      }
+      @media (max-width: 600px) {
+        .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+        .footer-brand-block { grid-column: auto; }
+        .footer-brand { gap: 10px; }
+        .footer-logo { width: 48px; height: 48px; }
+        .footer-brand-name { font-size: 22px; }
+        .footer-brand-partner { color: #949d9f; font-size: 8px; letter-spacing: .7px; }
+        .footer-brand-block p { font-size: 13px; }
+        .footer-column h3 { margin-bottom: 12px; }
+        .footer-bottom { margin-top: 30px; padding-top: 20px; }
+        .footer-bottom p { font-size: 11px; }
+        .advisor-auth { padding: 48px 0 64px; }
+      }
     </style>
   </head>
   <body class="advisor-login-page">
@@ -155,17 +143,17 @@
           <div class="footer-column">
             <h3>Explore</h3>
             <ul>
-              <li><a href="apply.html">Apply for Partnership</a></li>
-              <li><a href="apply_fas.html">Apply as Financial Advisor</a></li>
-              <li><a href="list.html">Advisor</a></li>
+              <li><a href="/advisors/apply.html">Apply for Partnership</a></li>
+              <li><a href="/advisors/apply_fas.html">Apply as Financial Advisor</a></li>
+              <li><a href="/advisors/list.html">Advisor</a></li>
             </ul>
           </div>
           <div class="footer-column">
             <h3>Products</h3>
             <ul>
-              <li><a href="../products/seasons100.html">Seasons 100</a></li>
-              <li><a href="../products/freedom.html">Freedom</a></li>
-              <li><a href="../products/healthflex.html">HealthFlex</a></li>
+              <li><a href="/products/seasons100.html">Seasons 100</a></li>
+              <li><a href="/products/freedom.html">Freedom</a></li>
+              <li><a href="/products/healthflex.html">HealthFlex</a></li>
             </ul>
           </div>
           <div class="footer-column">
@@ -191,4 +179,3 @@
     </script>
   </body>
 </html>
-{% endraw %}
