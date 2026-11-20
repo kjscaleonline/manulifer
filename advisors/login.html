@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% raw %}<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -12,6 +12,49 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="../style.css" />
     <style>
+      body.advisor-login-page {
+        position: relative;
+        isolation: isolate;
+        min-height: 100vh;
+      }
+      body.advisor-login-page::before {
+        content: "";
+        position: fixed;
+        z-index: -2;
+        inset: -12px;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.38)), url("../manulife_brand.gif");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        filter: blur(3px);
+        transform: scale(1.02);
+        pointer-events: none;
+      }
+      body.advisor-login-page::after {
+        content: "";
+        position: fixed;
+        z-index: -1;
+        inset: 0;
+        background: rgba(247, 250, 248, 0.42);
+        pointer-events: none;
+      }
+      body.advisor-login-page .site-shell {
+        position: relative;
+        min-height: 100vh;
+        background: transparent;
+      }
+      body.advisor-login-page .topbar,
+      body.advisor-login-page .site-footer {
+        position: relative;
+        z-index: 1;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      body.advisor-login-page main {
+        position: relative;
+        z-index: 1;
+      }
       .homepage-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
       .homepage-brand-logo { width: 48px; height: 48px; object-fit: contain; flex-shrink: 0; }
       .homepage-brand-wordmark { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
@@ -36,7 +79,7 @@
       .footer-bottom p { color: #777; font-size: 12px; line-height: 1.8; }
       .footer-disclaimer { max-width: 900px; margin-top: 10px; }
       .advisor-auth { min-height: 480px; padding: 72px 0 90px; }
-      .auth-card { width: min(100%, 480px); margin: 0 auto; padding: clamp(24px, 5vw, 42px); border: 1px solid rgba(17, 71, 59, 0.1); border-radius: 24px; background: rgba(255, 255, 255, 0.86); box-shadow: 0 20px 50px rgba(12, 37, 31, 0.09); }
+      .auth-card { width: min(100%, 480px); margin: 0 auto; padding: clamp(24px, 5vw, 42px); border: 1px solid rgba(17, 71, 59, 0.1); border-radius: 24px; background: rgba(255, 255, 255, 0.86); box-shadow: 0 20px 50px rgba(12, 37, 31, 0.09); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
       .auth-eyebrow { margin: 0 0 10px; color: #087c53; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
       .auth-card h1 { margin: 0; color: #123b2e; font-size: clamp(2rem, 5vw, 2.7rem); letter-spacing: -0.06em; }
       .auth-intro { margin: 12px 0 28px; color: #5d6862; line-height: 1.7; }
@@ -50,10 +93,10 @@
       .auth-note { margin: 22px 0 0; color: #5d6862; font-size: 0.82rem; line-height: 1.6; }
       .auth-status { min-height: 1.5em; margin: 0; color: #8a3c18; font-size: 0.9rem; line-height: 1.5; }
       @media (max-width: 1024px) { .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px; } .footer-brand-block { grid-column: 1 / -1; } .footer-brand-block p { max-width: 600px; } }
-      @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; gap: 28px; } .footer-brand-block { grid-column: auto; } .footer-brand { gap: 10px; } .footer-logo { width: 48px; height: 48px; } .footer-brand-name { font-size: 22px; } .footer-brand-partner { color: #949d9f; font-size: 8px; letter-spacing: 0.7px; } .footer-brand-block p { font-size: 13px; } .footer-column h3 { margin-bottom: 12px; } .footer-bottom { padding-top: 20px; margin-top: 30px; } .footer-bottom p { font-size: 11px; } .advisor-auth { padding: 48px 0 64px; } }
+      @media (max-width: 600px) { body.advisor-login-page::before { background-position: center; } .footer-grid { grid-template-columns: 1fr; gap: 28px; } .footer-brand-block { grid-column: auto; } .footer-brand { gap: 10px; } .footer-logo { width: 48px; height: 48px; } .footer-brand-name { font-size: 22px; } .footer-brand-partner { color: #949d9f; font-size: 8px; letter-spacing: 0.7px; } .footer-brand-block p { font-size: 13px; } .footer-column h3 { margin-bottom: 12px; } .footer-bottom { margin-top: 30px; padding-top: 20px; } .footer-bottom p { font-size: 11px; } .advisor-auth { padding: 48px 0 64px; } }
     </style>
   </head>
-  <body>
+  <body class="advisor-login-page">
     <div class="site-shell">
       <header class="topbar">
         <div class="container nav-wrap">
@@ -148,3 +191,4 @@
     </script>
   </body>
 </html>
+{% endraw %}
