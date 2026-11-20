@@ -254,6 +254,282 @@
   }
 }
 
+/* =========================
+   TESTIMONIAL VIDEO LIBRARY
+========================= */
+
+.testimonials-section {
+  padding: 76px 0;
+  overflow: hidden;
+  background: #f5f8f6;
+}
+
+.testimonials-heading {
+  max-width: 720px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.testimonials-heading h2 {
+  margin: 0;
+  color: #123b2e;
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  letter-spacing: -0.04em;
+}
+
+.testimonials-heading > p:last-child {
+  margin: 10px 0 0;
+  color: #5d6862;
+}
+
+.testimonial-library-wrap {
+  position: relative;
+}
+
+.testimonial-library {
+  display: grid;
+  grid-auto-columns: minmax(230px, 30%);
+  grid-auto-flow: column;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 8px 4px 18px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #3a775d #e6ece8;
+  -webkit-overflow-scrolling: touch;
+}
+
+.testimonial-card {
+  position: relative;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 16px;
+  background: #10251c;
+  box-shadow: 0 12px 30px rgba(10, 52, 35, 0.12);
+  color: #fff;
+  cursor: pointer;
+  isolation: isolate;
+  scroll-snap-align: start;
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(10, 52, 35, 0.2);
+}
+
+.testimonial-card:focus-visible,
+.testimonial-modal button:focus-visible {
+  outline: 3px solid #00a758;
+  outline-offset: 3px;
+}
+
+.testimonial-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: linear-gradient(135deg, #123b2e, #47745b);
+}
+
+.testimonial-card::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(transparent 45%, rgba(3, 17, 11, 0.82));
+}
+
+.testimonial-play {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(5, 40, 26, 0.72);
+  color: #fff;
+  font-size: 20px;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(6px);
+}
+
+.testimonial-card-title {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.testimonial-scroll-hint {
+  margin: 0;
+  color: #5d6862;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.testimonial-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(3, 15, 10, 0.82);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.testimonial-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.testimonial-modal {
+  position: relative;
+  width: min(100%, 780px);
+  max-height: 92vh;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: #0b1711;
+  color: #fff;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  transform: translateY(12px) scale(0.98);
+  transition: transform 180ms ease;
+}
+
+.testimonial-modal-backdrop.is-open .testimonial-modal {
+  transform: translateY(0) scale(1);
+}
+
+.testimonial-modal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 12px;
+}
+
+.testimonial-modal-title {
+  margin: 0;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}
+
+.testimonial-modal-close,
+.testimonial-modal-nav {
+  display: grid;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.testimonial-modal-close:hover,
+.testimonial-modal-nav:hover {
+  transform: scale(1.05);
+  background: #087c53;
+}
+
+.testimonial-player-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.testimonial-player-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.testimonial-modal-browser {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.testimonial-modal-nav { width: 38px; height: 38px; font-size: 18px; }
+
+.testimonial-modal-strip {
+  display: grid;
+  flex: 1;
+  grid-auto-columns: 120px;
+  grid-auto-flow: column;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 4px 2px 8px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #70b891 #24352b;
+  -webkit-overflow-scrolling: touch;
+}
+
+.testimonial-modal-thumb {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #14251c;
+  cursor: pointer;
+  scroll-snap-align: center;
+}
+
+.testimonial-modal-thumb.is-active { border-color: #77d79e; }
+.testimonial-modal-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+.testimonial-modal-count {
+  min-width: 44px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.82rem;
+  text-align: right;
+}
+
+body.testimonial-modal-open { overflow: hidden; }
+
+@media (max-width: 700px) {
+  .testimonials-section { padding: 54px 0; }
+  .testimonial-library { grid-auto-columns: minmax(220px, 78%); gap: 14px; }
+  .testimonial-modal-backdrop { padding: 12px; }
+  .testimonial-modal { padding: 12px; border-radius: 14px; }
+  .testimonial-modal-browser { gap: 7px; }
+  .testimonial-modal-strip { grid-auto-columns: 92px; gap: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-library, .testimonial-modal-strip { scroll-behavior: auto; }
+  .testimonial-card, .testimonial-modal-backdrop, .testimonial-modal,
+  .testimonial-modal-close, .testimonial-modal-nav { transition-duration: 0.01ms; }
+}
+
 
   </style>
   </head>
@@ -339,19 +615,17 @@
           </div>
         </section>
 
-        <section class="video-section" aria-label="Featured video">
+        <section id="testimonials" class="testimonials-section" aria-labelledby="testimonials-title">
           <div class="container">
-            <div style="position: relative; width: 100%; max-width: 900px; height: 0; padding-bottom: 56.25%; margin: 0 auto; overflow: hidden;">
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/7dhgoAyWaUI?si=jhcRelSCplZLUfNP&amp;controls=0"
-                title="YouTube video player"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-                style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
-              ></iframe>
+            <div class="testimonials-heading">
+              <p class="eyebrow dark">Stories from Manulife Philippines</p>
+              <h2 id="testimonials-title">Real stories. Real peace of mind.</h2>
+              <p>Browse more stories on <a href="/reel/index.html" style="color: #008000; text-decoration: none;">reels library</a></p>
             </div>
+            <div class="testimonial-library-wrap">
+              <div class="testimonial-library" id="testimonial-library" aria-label="Testimonial video library"></div>
+            </div>
+              <p class="testimonial-scroll-hint">Scroll or swipe sideways to explore all stories</p>
           </div>
         </section>
 
@@ -643,52 +917,129 @@
 
     </div>
 
-    <div class="modal-backdrop" aria-hidden="true">
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inquiry-title">
-        <button class="modal-close" type="button" aria-label="Close inquiry form">×</button>
-        <div class="modal-header">
-          <p class="eyebrow dark">Request details</p>
-          <h3 id="inquiry-title">Send an inquiry</h3>
+    <div class="testimonial-modal-backdrop" id="testimonial-modal" aria-hidden="true">
+      <section class="testimonial-modal" role="dialog" aria-modal="true" aria-labelledby="testimonial-modal-title">
+        <div class="testimonial-modal-top">
+          <h2 class="testimonial-modal-title" id="testimonial-modal-title">Manulife story</h2>
+          <button class="testimonial-modal-close" id="testimonial-modal-close" type="button" aria-label="Close video">×</button>
         </div>
-
-        <form class="inquiry-form" id="inquiry-form">
-          <div class="field-row">
-            <label>
-              Full name
-              <input type="text" name="name" placeholder="Your full name" required />
-            </label>
-            <label>
-              Email
-              <input type="email" name="email" placeholder="you@example.com" required />
-            </label>
-          </div>
-
-          <div class="field-row">
-            <label>
-              Phone
-              <input type="tel" name="phone" placeholder="09XXXXXXXXX" required />
-            </label>
-            <label>
-              Product interest
-              <select name="product">
-                <option value="Seasons 100">Seasons 100</option>
-                <option value="Freedom">Freedom</option>
-                <option value="HealthFlex">HealthFlex</option>
-                <option value="Not sure yet">Not sure yet</option>
-              </select>
-            </label>
-          </div>
-
-          <label>
-            Message
-            <textarea name="message" rows="4" placeholder="Tell us what you would like to plan for."></textarea>
-          </label>
-
-          <button class="primary-btn submit-btn" type="submit">Submit inquiry</button>
-        </form>
-      </div>
+        <div class="testimonial-player-wrap" id="testimonial-player"></div>
+        <div class="testimonial-modal-browser" aria-label="Browse testimonial videos">
+          <button class="testimonial-modal-nav" id="testimonial-previous" type="button" aria-label="Previous video">‹</button>
+          <div class="testimonial-modal-strip" id="testimonial-modal-strip" aria-label="Select a story"></div>
+          <span class="testimonial-modal-count" id="testimonial-modal-count" aria-live="polite"></span>
+          <button class="testimonial-modal-nav" id="testimonial-next" type="button" aria-label="Next video">›</button>
+        </div>
+      </section>
     </div>
 
+    <script>
+      (() => {
+        const stories = [
+          '7dhgoAyWaUI',
+          '1Kk3Kge81Lo',
+          'zwFvaBs7tdQ',
+          'r4hNRjywJDs',
+          'wO89bu7wYAs',
+          'WedL4eUEGWU',
+          'FmZe8ud5ZdY',
+          'ySWmrYztC9Q',
+          '4e5JBPbbgeE',
+          'UQADsYGu7xs'
+        ];
+        const library = document.getElementById('testimonial-library');
+        const backdrop = document.getElementById('testimonial-modal');
+        const player = document.getElementById('testimonial-player');
+        const strip = document.getElementById('testimonial-modal-strip');
+        const title = document.getElementById('testimonial-modal-title');
+        const count = document.getElementById('testimonial-modal-count');
+        const closeButton = document.getElementById('testimonial-modal-close');
+        const previousButton = document.getElementById('testimonial-previous');
+        const nextButton = document.getElementById('testimonial-next');
+        let activeIndex = 0;
+        let previousFocus = null;
+        let touchStartX = 0;
+
+        stories.forEach((videoId, index) => {
+          const card = document.createElement('button');
+          card.className = 'testimonial-card';
+          card.type = 'button';
+          card.setAttribute('aria-label', `Play Manulife story ${index + 1}`);
+          card.innerHTML = `
+            <img class="testimonial-thumb" src="https://i.ytimg.com/vi/${videoId}/hqdefault.jpg" alt="" loading="lazy">
+            <span class="testimonial-play" aria-hidden="true">▶</span>
+            <span class="testimonial-card-title">Manulife story ${index + 1}</span>
+          `;
+          card.addEventListener('click', () => openStory(index));
+          library.append(card);
+
+          const thumb = document.createElement('button');
+          thumb.className = 'testimonial-modal-thumb';
+          thumb.type = 'button';
+          thumb.setAttribute('aria-label', `Play Manulife story ${index + 1}`);
+          thumb.innerHTML = `<img src="https://i.ytimg.com/vi/${videoId}/hqdefault.jpg" alt="" loading="lazy">`;
+          thumb.addEventListener('click', () => showStory(index));
+          strip.append(thumb);
+        });
+
+        const cards = [...library.querySelectorAll('.testimonial-card')];
+        const modalThumbs = [...strip.querySelectorAll('.testimonial-modal-thumb')];
+
+        function showStory(index) {
+          activeIndex = (index + stories.length) % stories.length;
+          const videoId = stories[activeIndex];
+          title.textContent = `Manulife story ${activeIndex + 1}`;
+          count.textContent = `${activeIndex + 1} / ${stories.length}`;
+          player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1&rel=0&modestbranding=1" title="Manulife story ${activeIndex + 1}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+          modalThumbs.forEach((thumb, thumbIndex) => {
+            thumb.classList.toggle('is-active', thumbIndex === activeIndex);
+            if (thumbIndex === activeIndex) {
+              thumb.setAttribute('aria-current', 'true');
+              thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            } else {
+              thumb.removeAttribute('aria-current');
+            }
+          });
+        }
+
+        function openStory(index) {
+          previousFocus = document.activeElement;
+          showStory(index);
+          backdrop.classList.add('is-open');
+          backdrop.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('testimonial-modal-open');
+          closeButton.focus();
+        }
+
+        function closeStory() {
+          backdrop.classList.remove('is-open');
+          backdrop.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('testimonial-modal-open');
+          player.replaceChildren();
+          if (previousFocus) previousFocus.focus();
+        }
+
+        closeButton.addEventListener('click', closeStory);
+        previousButton.addEventListener('click', () => showStory(activeIndex - 1));
+        nextButton.addEventListener('click', () => showStory(activeIndex + 1));
+        backdrop.addEventListener('click', (event) => {
+          if (event.target === backdrop) closeStory();
+        });
+        player.addEventListener('touchstart', (event) => {
+          touchStartX = event.changedTouches[0].clientX;
+        }, { passive: true });
+        player.addEventListener('touchend', (event) => {
+          const deltaX = event.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(deltaX) > 65) showStory(activeIndex + (deltaX < 0 ? 1 : -1));
+        }, { passive: true });
+        document.addEventListener('keydown', (event) => {
+          if (!backdrop.classList.contains('is-open')) return;
+          if (event.key === 'Escape') closeStory();
+          if (event.key === 'ArrowRight') showStory(activeIndex + 1);
+          if (event.key === 'ArrowLeft') showStory(activeIndex - 1);
+        });
+      })();
+    </script>
     <script src="script.js"></script>
   </body>
 </html>
