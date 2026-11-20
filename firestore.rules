@@ -1,0 +1,78 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function hasUserProfile() {
+      return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isManager() {
+      return hasUserProfile()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'manager';
+    }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isManager());
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'role', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'advisor';
+      allow update: if isManager() || (signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email);
+      allow delete: if isManager();
+    }
+
+    match /advisors/{advisorId} {
+      allow read: if resource.data.active == true
+        || isManager()
+        || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isManager() || (signedIn()
+        && advisorId == request.auth.uid
+        && hasUserProfile()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'advisor'
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.active == false);
+      allow update: if isManager() || (signedIn()
+        && advisorId == request.auth.uid
+        && resource.data.uid == request.auth.uid
+        && resource.data.active == false
+        && request.resource.data.active == false
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email);
+      allow delete: if isManager();
+    }
+
+    match /posts/{postId} {
+      allow read: if signedIn() && hasUserProfile();
+      allow create: if signedIn()
+        && hasUserProfile()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 2000;
+      allow update, delete: if isManager()
+        || (signedIn() && resource.data.authorUid == request.auth.uid);
+    }
+
+    match /promotionalMaterials/{materialId} {
+      allow read: if signedIn() && hasUserProfile();
+      allow create: if isManager()
+        && request.resource.data.url is string
+        && request.resource.data.url.matches('https://.*');
+      allow update: if isManager()
+        && request.resource.data.url is string
+        && request.resource.data.url.matches('https://.*');
+      allow delete: if isManager();
+    }
+  }
+}

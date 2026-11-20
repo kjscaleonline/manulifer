@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b3b2e" />
+  <title>Advisor Portal | KJScale Life</title>
+  <link rel="icon" type="image/svg+xml" href="../kjscalehead.svg" />
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .portal { padding: 48px 0 80px; }
+    .portal-card { max-width: 760px; margin: 0 auto 24px; padding: clamp(22px, 4vw, 36px); border: 1px solid rgba(17,71,59,.12); border-radius: 22px; background: rgba(255,255,255,.92); box-shadow: 0 18px 45px rgba(12,37,31,.08); }
+    .portal-card h1,.portal-card h2 { color: #123b2e; margin-top: 0; }
+    .portal-intro,.portal-muted { color: #5d6862; line-height: 1.65; }
+    .portal-form { display: grid; gap: 14px; }
+    .portal-form label { display: grid; gap: 6px; color: #123b2e; font-weight: 700; }
+    .portal-form input,.portal-form textarea,.portal-form select { width: 100%; padding: 12px; border: 1px solid #cbd7d0; border-radius: 9px; background: #fff; color: #18372a; font: inherit; }
+    .portal-form textarea { min-height: 100px; resize: vertical; }
+    .portal-form button,.portal-button { cursor: pointer; }
+    .portal-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .portal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+    .portal-item { padding:18px; border:1px solid rgba(17,71,59,.12); border-radius:14px; background:#fff; }
+    .portal-item h3 { margin:0 0 8px; color:#123b2e; }
+    .portal-item p { line-height:1.6; overflow-wrap:anywhere; }
+    .portal-item time,.portal-status { color:#5d6862; font-size:.9rem; }
+    .portal-hidden,[hidden] { display:none !important; }
+    .portal-message { min-height:1.5em; color:#8a3c18; line-height:1.5; }
+    .portal-links { display:flex; gap:16px; flex-wrap:wrap; margin-top:16px; }
+    .portal-links a { color:#087c53; font-weight:700; }
+    .portal-table-wrap { overflow-x:auto; }
+    .portal-table { width:100%; border-collapse:collapse; }
+    .portal-table th,.portal-table td { padding:10px; text-align:left; border-bottom:1px solid #e1e9e4; }
+    @media(max-width:600px) { .portal { padding-top:28px; } }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar"><div class="container nav-wrap">
+      <a href="../index.html" class="homepage-brand" aria-label="KJScale Life home"><img src="../kjscalehead.svg" alt="KJScale Life logo" width="48" height="48" /><strong>KJScale Life</strong></a>
+      <a class="nav-cta" href="list.html">Registered advisors</a>
+    </div></header>
+    <main class="portal"><div class="container">
+      <section id="auth-panel" class="portal-card">
+        <p class="eyebrow">Advisor portal</p>
+        <h1 id="auth-heading">Sign in</h1>
+        <p class="portal-intro">Sign in to your advisor account, or create an advisor account. New profiles require manager approval before appearing in the public directory.</p>
+        <form id="auth-form" class="portal-form">
+          <label>Email<input id="auth-email" type="email" autocomplete="email" required maxlength="254" /></label>
+          <label>Password<input id="auth-password" type="password" autocomplete="current-password" required minlength="8" /></label>
+          <div id="signup-fields" hidden>
+            <label>Full name<input id="signup-name" type="text" autocomplete="name" maxlength="120" /></label>
+            <label>Advisor code (optional)<input id="signup-code" type="text" maxlength="40" /></label>
+            <label>Specialties (optional)<input id="signup-specialties" type="text" maxlength="160" placeholder="e.g. Traditional Products" /></label>
+          </div>
+          <p id="auth-message" class="portal-message" role="status" aria-live="polite"></p>
+          <button id="auth-submit" class="primary-btn" type="submit">Sign in</button>
+        </form>
+        <div class="portal-links"><a id="auth-toggle" href="#create-account">Create advisor account</a><a href="#reset" id="reset-password">Reset password</a><a href="forgot-password.html">Account help</a></div>
+      </section>
+
+      <section id="dashboard" hidden>
+        <div class="portal-card portal-row"><div><p class="eyebrow">Advisor workspace</p><h1 id="welcome-title">Welcome</h1><p id="role-label" class="portal-muted"></p></div><button id="logout" class="primary-btn" type="button">Log out</button></div>
+
+        <section class="portal-card">
+          <h2>My agent profile</h2>
+          <p class="portal-muted">Keep your directory details current. Changes to public profiles are reviewed by a manager.</p>
+          <form id="my-profile-form" class="portal-form">
+            <label>Full name<input id="profile-name" required maxlength="120" /></label>
+            <label>Advisor code<input id="profile-code" maxlength="40" /></label>
+            <label>Specialties<input id="profile-specialties" maxlength="160" /></label>
+            <label>Short introduction<textarea id="profile-bio" maxlength="500"></textarea></label>
+            <p id="profile-message" class="portal-message" role="status" aria-live="polite"></p>
+            <button class="primary-btn" type="submit">Save my profile</button>
+          </form>
+        </section>
+
+        <section id="manager-section" class="portal-card" hidden>
+          <h2>Manage agents</h2>
+          <p class="portal-muted">Manager-created directory entries do not create sign-in credentials. Advisors create their own secure account; approve a registered profile here to publish it.</p>
+          <form id="create-agent-form" class="portal-form">
+            <label>Advisor name<input id="new-agent-name" required maxlength="120" /></label>
+            <label>Email (optional)<input id="new-agent-email" type="email" maxlength="254" /></label>
+            <label>Advisor code<input id="new-agent-code" maxlength="40" /></label>
+            <label>Specialties<input id="new-agent-specialties" maxlength="160" /></label>
+            <label>Short introduction<textarea id="new-agent-bio" maxlength="500"></textarea></label>
+            <button class="primary-btn" type="submit">Create agent profile</button>
+            <p id="agent-message" class="portal-message" role="status" aria-live="polite"></p>
+          </form>
+          <div class="portal-table-wrap"><table class="portal-table"><thead><tr><th>Agent</th><th>Code / specialties</th><th>Directory status</th><th>Action</th></tr></thead><tbody id="agent-rows"></tbody></table></div>
+        </section>
+
+        <section class="portal-card">
+          <h2>Advisor posts</h2>
+          <form id="post-form" class="portal-form"><label>Share an update<textarea id="post-text" required maxlength="2000"></textarea></label><button class="primary-btn" type="submit">Publish post</button><p id="post-message" class="portal-message" role="status" aria-live="polite"></p></form>
+          <div id="posts" class="portal-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="portal-card">
+          <h2>Promotional materials</h2>
+          <p class="portal-muted">Download materials made available by your manager.</p>
+          <form id="material-form" class="portal-form" hidden><label>Material title<input id="material-title" required maxlength="120" /></label><label>Download URL (HTTPS)<input id="material-url" type="url" required maxlength="1000" placeholder="https://…" /></label><button class="primary-btn" type="submit">Add material link</button><p id="material-message" class="portal-message" role="status" aria-live="polite"></p></form>
+          <div id="materials" class="portal-grid" aria-live="polite"></div>
+        </section>
+      </section>
+    </div></main>
+    <footer class="site-footer"><div class="container"><p>© 2026 KJScale Life. Independent advisor listing in partnership with Manulife Philippines.</p><p>This website is an independent advisor listing and is not an official Manulife website.</p></div></footer>
+  </div>
+  <script type="module" src="advisor-portal.js"></script>
+</body>
+</html>
