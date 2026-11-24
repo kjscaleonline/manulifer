@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Advisor Account | KJScale Life</title>
+    <meta name="description" content="Create an advisor account for KJScale Life." />
+    <meta name="theme-color" content="#0b3b2e" />
+    <link rel="icon" type="image/svg+xml" href="../kjscalehead.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      body.account-create-page { min-height: 100vh; background: linear-gradient(180deg, #f4f1ea 0%, #edf4f0 100%); }
+      .account-header { display: flex; justify-content: flex-end; padding: 20px clamp(16px, 4vw, 48px); }
+      .account-logo { display: block; width: 52px; height: 52px; object-fit: contain; }
+      .account-main { display: grid; min-height: calc(100vh - 92px); place-items: center; padding: 24px 16px 64px; }
+      .account-card { width: min(100%, 520px); padding: clamp(24px, 5vw, 44px); border: 1px solid rgba(17, 71, 59, .1); border-radius: 28px; background: rgba(255, 255, 255, .88); box-shadow: 0 20px 45px rgba(12, 37, 31, .14); }
+      .account-eyebrow { margin: 0 0 10px; color: #1d5f4d; font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+      .account-card h1 { margin: 0; color: #072d24; font-size: clamp(2rem, 5vw, 2.7rem); letter-spacing: -.06em; line-height: 1.08; }
+      .account-intro { margin: 12px 0 26px; color: #59766b; line-height: 1.7; }
+      .account-form { display: grid; gap: 16px; }
+      .account-field { display: grid; gap: 8px; color: #0d3a2f; font-size: .92rem; font-weight: 700; }
+      .account-field input { min-height: 50px; padding: 0 14px; border: 1px solid #cbd7d0; border-radius: 12px; background: #fff; color: #17372d; }
+      .account-field input:focus { outline: 3px solid rgba(46, 139, 87, .18); border-color: #2e8b57; }
+      .account-submit { width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer; }
+      .account-status { min-height: 1.5em; margin: 0; color: #8a3c18; font-size: .9rem; line-height: 1.5; }
+      .account-footnote { margin: 18px 0 0; color: #59766b; font-size: .82rem; line-height: 1.6; }
+      .account-login { margin: 20px 0 0; color: #59766b; text-align: center; font-size: .9rem; }
+      .account-login a { color: #1d5f4d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+      @media (max-width: 600px) {
+        .account-header { padding-top: 14px; }
+        .account-logo { width: 44px; height: 44px; }
+        .account-main { min-height: calc(100vh - 72px); padding-top: 12px; }
+      }
+    </style>
+  </head>
+  <body class="account-create-page">
+    <div class="site-shell">
+      <header class="account-header">
+        <a href="../index.html" aria-label="KJScale Life home">
+          <img class="account-logo" src="../kjscalehead.svg" alt="KJScale Life" />
+        </a>
+      </header>
+      <main class="account-main">
+        <section class="account-card" aria-labelledby="create-account-title">
+          <p class="account-eyebrow">Advisor portal</p>
+          <h1 id="create-account-title">Create your account</h1>
+          <p class="account-intro">Enter your details to get started with your KJScale Life advisor profile.</p>
+          <form class="account-form" id="create-account-form">
+            <label class="account-field" for="account-name">
+              Full name
+              <input id="account-name" name="name" type="text" autocomplete="name" required />
+            </label>
+            <label class="account-field" for="account-email">
+              Email address
+              <input id="account-email" name="email" type="email" autocomplete="email" required />
+            </label>
+            <label class="account-field" for="account-username">
+              Username
+              <input id="account-username" name="username" type="text" autocomplete="username" minlength="3" required />
+            </label>
+            <label class="account-field" for="account-password">
+              Password
+              <input id="account-password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+            </label>
+            <label class="account-field" for="account-confirm-password">
+              Confirm password
+              <input id="account-confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required />
+            </label>
+            <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
+            <button class="primary-btn account-submit" type="submit">Create account</button>
+          </form>
+          <p class="account-footnote">For your security, account registration must be connected to a secure authentication service before accounts can be created. This page does not store or transmit your password.</p>
+          <p class="account-login">Already have an account? <a href="login.html">Log in</a></p>
+        </section>
+      </main>
+    </div>
+    <script>
+      document.getElementById('create-account-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        const password = document.getElementById('account-password').value;
+        const confirmation = document.getElementById('account-confirm-password').value;
+        const status = document.getElementById('account-status');
+
+        if (password !== confirmation) {
+          status.textContent = 'Passwords do not match. Please check both password fields.';
+          document.getElementById('account-confirm-password').focus();
+          return;
+        }
+
+        status.textContent = 'Account creation is not connected yet. Please contact your recruiter or manager for access.';
+      });
+    </script>
+  </body>
+</html>
