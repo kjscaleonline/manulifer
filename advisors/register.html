@@ -25,7 +25,9 @@
       .account-field input { min-height: 50px; padding: 0 14px; border: 1px solid #cbd7d0; border-radius: 12px; background: #fff; color: #17372d; }
       .account-field input:focus { outline: 3px solid rgba(46, 139, 87, .18); border-color: #2e8b57; }
       .account-submit { width: 100%; min-height: 50px; margin-top: 4px; cursor: pointer; }
+      .account-submit:disabled { cursor: wait; opacity: .7; }
       .account-status { min-height: 1.5em; margin: 0; color: #8a3c18; font-size: .9rem; line-height: 1.5; }
+      .account-status[data-state="success"] { color: #1d5f4d; }
       .account-footnote { margin: 18px 0 0; color: #59766b; font-size: .82rem; line-height: 1.6; }
       .account-login { margin: 20px 0 0; color: #59766b; text-align: center; font-size: .9rem; }
       .account-login a { color: #1d5f4d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -70,28 +72,79 @@
               <input id="account-confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" required />
             </label>
             <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
-            <button class="primary-btn account-submit" type="submit">Create account</button>
+            <button class="primary-btn account-submit" id="account-submit" type="submit">Create account</button>
           </form>
-          <p class="account-footnote">For your security, account registration must be connected to a secure authentication service before accounts can be created. This page does not store or transmit your password.</p>
+          <p class="account-footnote">We’ll send an email confirmation if it is required by the Supabase project settings. Your password is sent directly to Supabase Auth and is not saved by this page.</p>
           <p class="account-login">Already have an account? <a href="login.html">Log in</a></p>
         </section>
       </main>
     </div>
+    <script src="supabase-client.js"></script>
     <script>
-      document.getElementById('create-account-form').addEventListener('submit', (event) => {
-        event.preventDefault();
-        const password = document.getElementById('account-password').value;
-        const confirmation = document.getElementById('account-confirm-password').value;
+      (() => {
+        const form = document.getElementById('create-account-form');
         const status = document.getElementById('account-status');
+        const submitButton = document.getElementById('account-submit');
+        const emailRedirectTo = 'https://manulife.kjscale.online/advisors/login.html';
 
-        if (password !== confirmation) {
-          status.textContent = 'Passwords do not match. Please check both password fields.';
-          document.getElementById('account-confirm-password').focus();
-          return;
+        function getSupabaseClient() {
+          if (window.supabaseClient) return Promise.resolve(window.supabaseClient);
+          return new Promise((resolve, reject) => {
+            const timeout = window.setTimeout(() => reject(new Error('Supabase did not initialize. Please try again later.')), 10000);
+            window.addEventListener('supabase:ready', (event) => {
+              window.clearTimeout(timeout);
+              resolve(event.detail.client);
+            }, { once: true });
+            window.addEventListener('supabase:error', (event) => {
+              window.clearTimeout(timeout);
+              reject(event.detail.error || new Error('Supabase could not be initialized.'));
+            }, { once: true });
+          });
         }
 
-        status.textContent = 'Account creation is not connected yet. Please contact your recruiter or manager for access.';
-      });
+        form.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          status.textContent = '';
+          status.removeAttribute('data-state');
+
+          const password = document.getElementById('account-password').value;
+          const confirmation = document.getElementById('account-confirm-password').value;
+          if (password !== confirmation) {
+            status.textContent = 'Passwords do not match. Please check both password fields.';
+            document.getElementById('account-confirm-password').focus();
+            return;
+          }
+
+          submitButton.disabled = true;
+          submitButton.textContent = 'Creating account…';
+          try {
+            const supabaseClient = await getSupabaseClient();
+            const { data, error } = await supabaseClient.auth.signUp({
+              email: document.getElementById('account-email').value.trim(),
+              password,
+              options: {
+                emailRedirectTo,
+                data: {
+                  full_name: document.getElementById('account-name').value.trim(),
+                  username: document.getElementById('account-username').value.trim()
+                }
+              }
+            });
+
+            if (error) throw error;
+            status.dataset.state = 'success';
+            status.textContent = data.session
+              ? 'Account created. You are signed in.'
+              : 'Account created. Check your email to confirm your address.';
+            form.reset();
+          } catch (error) {
+            status.textContent = error?.message || 'Account creation failed. Please try again.';
+          } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Create account';
+          }
+        });
+      })();
     </script>
   </body>
 </html>
