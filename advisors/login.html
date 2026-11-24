@@ -123,6 +123,18 @@
   display: block;
   background: transparent;
 }
+  .auth-modal-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #087c53;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
     </style>
   </head>
   <body class="advisor-login-page">
@@ -227,5 +239,19 @@
         });
       })();
     </script>
+    <div class="auth-modal" id="register-modal"
+     role="dialog" aria-modal="true"
+     aria-labelledby="register-modal-title" hidden>
+  <div class="auth-modal-dialog">
+    <button type="button" class="auth-modal-close"
+            id="close-register-modal" aria-label="Close">×</button>
+    <iframe
+      class="auth-modal-frame"
+      id="register-modal-frame"
+      title="Create advisor account"
+      loading="lazy">
+    </iframe>
+  </div>
+</div>
   </body>
 </html>
