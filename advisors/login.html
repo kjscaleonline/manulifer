@@ -52,8 +52,8 @@
       .auth-intro { margin: 12px 0 28px; color: #5d6862; line-height: 1.7; }
       .auth-form { display: grid; gap: 18px; }
       .auth-field { display: grid; gap: 8px; color: #123b2e; font-size: .92rem; font-weight: 700; }
-      .auth-field input, .auth-field select { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid #cbd7d0; border-radius: 10px; background: #fff; color: #18372a; }
-      .auth-field input:focus, .auth-field select:focus { outline: 3px solid rgba(0,167,88,.18); border-color: #087c53; }
+      .auth-field input { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid #cbd7d0; border-radius: 10px; background: #fff; color: #18372a; }
+      .auth-field input:focus { outline: 3px solid rgba(0,167,88,.18); border-color: #087c53; }
       .auth-submit { width: 100%; min-height: 50px; cursor: pointer; }
       .auth-submit:disabled { cursor: wait; opacity: .7; }
       .auth-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; }
@@ -95,16 +95,8 @@
             <div class="auth-card">
               <p class="auth-eyebrow">Advisor portal</p>
               <h1>Welcome back</h1>
-              <p class="auth-intro">Sign in to access your KJScale Life account and advisor workspace.</p>
+              <p class="auth-intro">Sign in to access your KJScale Life advisor workspace.</p>
               <form class="auth-form" id="advisor-login-form">
-                <label class="auth-field" for="account-role">Sign in as
-                  <select id="account-role" name="role" required>
-                    <option value="" selected disabled>Select account type</option>
-                    <option value="user">User</option>
-                    <option value="advisor">Advisor</option>
-                    <option value="admin">Admin</option>
-                  </select>
-                </label>
                 <label class="auth-field" for="advisor-login">Email address
                   <input id="advisor-login" name="email" type="email" autocomplete="username" required />
                 </label>
@@ -114,7 +106,7 @@
                 <p class="auth-status" id="login-status" role="status" aria-live="polite"></p>
                 <button class="primary-btn auth-submit" id="login-submit" type="submit">Log in</button>
               </form>
-              <div class="auth-links"><a href="forgot-password.html">Forgot password?</a><a href="register.html">Create an account</a></div>
+              <div class="auth-links"><a href="forgot-password.html">Forgot password?</a><a href="register.html">Create an advisor account</a></div>
             </div>
           </div>
         </section>
@@ -164,16 +156,15 @@
             const client = await waitForSupabase();
             const email = document.getElementById('advisor-login').value.trim();
             const password = document.getElementById('advisor-password').value;
-            const selectedRole = document.getElementById('account-role').value;
             const { data, error } = await client.auth.signInWithPassword({ email, password });
             if (error) throw error;
 
-            // A role chosen in this form never grants privileges; compare with the
-            // server-managed Supabase app_metadata role instead.
-            const actualRole = String(data.user?.app_metadata?.role || '').toLowerCase();
-            if (!actualRole || actualRole !== selectedRole) {
+            // Web sign-ups are Advisor profiles by default. Existing accounts do not
+            // need a dropdown selection, and server-side metadata remains authoritative.
+            const role = String(data.user?.app_metadata?.role || data.user?.user_metadata?.role || '').toLowerCase();
+            if (role && role !== 'advisor') {
               await client.auth.signOut();
-              throw new Error('Your account is not authorized for the selected account type. Contact an administrator if this is incorrect.');
+              throw new Error('This account is not registered as an advisor. Contact an administrator for access.');
             }
 
             window.location.assign('dashboard.html');
