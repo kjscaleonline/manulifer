@@ -77,64 +77,13 @@
         .footer-bottom p { font-size: 11px; }
         .advisor-auth { padding: 48px 0 64px; }
       }
-      .auth-modal {
-  position: fixed;
-  z-index: 1000;
-  inset: 0;
-  display: none;
-  place-items: center;
-  padding: 16px;
-  background: rgba(7, 45, 36, .68);
-  backdrop-filter: blur(8px);
-}
-
-.auth-modal.is-open {
-  display: grid;
-}
-
-.auth-modal-dialog {
-  position: relative;
-  width: min(100%, 520px);
-  max-height: calc(100vh - 32px);
-  overflow: auto;
-  border-radius: 28px;
-  box-shadow: 0 24px 70px rgba(7, 45, 36, .3);
-}
-
-.auth-modal-close {
-  position: absolute;
-  z-index: 2;
-  top: 12px;
-  right: 12px;
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: #fff;
-  color: #072d24;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.auth-modal-frame {
-  width: 100%;
-  height: 680px;
-  border: 0;
-  display: block;
-  background: transparent;
-}
-  .auth-modal-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #087c53;
-  font: inherit;
-  font-size: .9rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
+      .auth-modal { position: fixed; z-index: 1000; inset: 0; display: none; place-items: center; padding: 16px; background: rgba(7,45,36,.68); backdrop-filter: blur(8px); }
+      .auth-modal.is-open { display: grid; }
+      .auth-modal-dialog { position: relative; width: min(100%,520px); max-height: calc(100vh - 32px); overflow: auto; border-radius: 28px; box-shadow: 0 24px 70px rgba(7,45,36,.3); }
+      .auth-modal-close { position: absolute; z-index: 2; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #fff; color: #072d24; font-size: 22px; cursor: pointer; }
+      .auth-modal-frame { display: block; width: 100%; height: 680px; border: 0; background: transparent; }
+      .auth-modal-link { padding: 0; border: 0; background: none; color: #087c53; font: inherit; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .auth-modal[hidden] { display: none; }
     </style>
   </head>
   <body class="advisor-login-page">
@@ -165,10 +114,8 @@
                 <button class="primary-btn auth-submit" id="login-submit" type="submit">Log in</button>
               </form>
               <div class="auth-links">
-               <a href="forgot-password.html">Forgot password?</a>
-                <button type="button" id="open-register-modal" class="auth-modal-link">
-                 Create an advisor account
-               </button>
+                <a href="forgot-password.html">Forgot password?</a>
+                <button type="button" id="open-register-modal" class="auth-modal-link">Create an advisor account</button>
               </div>
             </div>
           </div>
@@ -187,71 +134,68 @@
         <div class="container footer-bottom"><p>© 2026 KJScale Life. Independent advisor listing in partnership with Manulife Philippines.</p><p class="footer-disclaimer">Disclaimer: Terms, conditions, and eligibility are subject to the policy contract and advisor assessment. This website is an independent advisor listing and is not the official Manulife Philippines website.</p></div>
       </footer>
     </div>
+    <div class="auth-modal" id="register-modal" role="dialog" aria-modal="true" aria-label="Create advisor account" hidden>
+      <div class="auth-modal-dialog">
+        <button type="button" class="auth-modal-close" id="close-register-modal" aria-label="Close">×</button>
+        <iframe class="auth-modal-frame" id="register-modal-frame" title="Create advisor account" loading="lazy"></iframe>
+      </div>
+    </div>
     <script src="supabase-client.js"></script>
     <script>
       (() => {
         const form = document.getElementById('advisor-login-form');
         const status = document.getElementById('login-status');
-        const submitButton = document.getElementById('login-submit');
+        const submitButton = form.querySelector('[type="submit"]');
+        const modal = document.getElementById('register-modal');
+        const openButton = document.getElementById('open-register-modal');
+        const closeButton = document.getElementById('close-register-modal');
+        const frame = document.getElementById('register-modal-frame');
 
-        function waitForSupabase() {
-          if (window.supabaseClient) return Promise.resolve(window.supabaseClient);
-          return new Promise((resolve, reject) => {
-            const timeout = window.setTimeout(() => reject(new Error('Supabase initialization timed out. Please try again.')), 10000);
-            window.addEventListener('supabase:ready', (event) => {
-              window.clearTimeout(timeout);
-              resolve(event.detail.client);
-            }, { once: true });
-            window.addEventListener('supabase:error', (event) => {
-              window.clearTimeout(timeout);
-              reject(event.detail.error || new Error('Unable to initialize Supabase.'));
-            }, { once: true });
-          });
+        function openModal() {
+          modal.hidden = false;
+          modal.classList.add('is-open');
+          frame.src = 'register.html';
+          closeButton.focus();
         }
+
+        function closeModal() {
+          modal.classList.remove('is-open');
+          modal.hidden = true;
+          frame.removeAttribute('src');
+          openButton.focus();
+        }
+
+        openButton.addEventListener('click', openModal);
+        closeButton.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', (event) => {
+          if (event.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && modal.classList.contains('is-open')) {
+            closeModal();
+          }
+        });
 
         form.addEventListener('submit', async (event) => {
           event.preventDefault();
           status.textContent = '';
           submitButton.disabled = true;
-          submitButton.textContent = 'Signing in…';
 
           try {
-            const client = await waitForSupabase();
             const email = document.getElementById('advisor-login').value.trim();
             const password = document.getElementById('advisor-password').value;
-            const { data, error } = await client.auth.signInWithPassword({ email, password });
+            const { error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
+
             if (error) throw error;
-
-            // Web sign-ups are Advisor profiles by default. Existing accounts do not
-            // need a dropdown selection, and server-side metadata remains authoritative.
-            const role = String(data.user?.app_metadata?.role || data.user?.user_metadata?.role || '').toLowerCase();
-            if (role && role !== 'advisor') {
-              await client.auth.signOut();
-              throw new Error('This account is not registered as an advisor. Contact an administrator for access.');
-            }
-
             window.location.assign('dashboard.html');
           } catch (error) {
             status.textContent = error?.message || 'Unable to sign in. Please try again.';
             submitButton.disabled = false;
-            submitButton.textContent = 'Log in';
           }
         });
       })();
     </script>
-    <div class="auth-modal" id="register-modal"
-     role="dialog" aria-modal="true"
-     aria-labelledby="register-modal-title" hidden>
-  <div class="auth-modal-dialog">
-    <button type="button" class="auth-modal-close"
-            id="close-register-modal" aria-label="Close">×</button>
-    <iframe
-      class="auth-modal-frame"
-      id="register-modal-frame"
-      title="Create advisor account"
-      loading="lazy">
-    </iframe>
-  </div>
-</div>
   </body>
 </html>
